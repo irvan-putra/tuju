@@ -602,7 +602,25 @@ add(f'<path d="M {PX} {e2+12} L {PX} {y6} L {PB-12} {y6}" fill="none" stroke="cu
 text(PX+23,y6-14,'walk 1 min (60 m), fare unverified',14)
 mv_close()
 add(f'<circle cx="{X10}" cy="240" r="17" fill="none" stroke="{cg}" stroke-width="3"/>')
-text(450,282,'Jakarta ride boards here: 10 ↓ PGC to Cawang Cililitan',15,cg)
+# ---- Terminal Pulo Gebang -> Green Pramuka City (29 Nov 2026), merged beside the corridor 10 return column ----
+# 11 toward Kampung Melayu to Flyover Jatinegara, then 10 toward Tanjung Priok, which is the return column
+# on the far left (same stops, drawn once). Operator GTFS 29 Nov 2026, scheduled times only.
+n11=[t['name'] for t in S['11']['stops']];assert n11[0]=='Pulo Gebang' and n11[-1]=='Flyover Jatinegara' and len(n11)==13
+assert [t['name'] for t in S['10TP']['stops']]==['Flyover Jatinegara','Pisangan','Utan Kayu Rawamangun','Pemuda Pramuka','Kayu Putih Rawasari']
+c11='#312F92'
+GX,GST=520,22;gy1=438;gy0=gy1+12*GST  # Pulo Gebang at the bottom, ride goes up to the Flyover Jatinegara row of the 10 column
+mv_open('pulo-gebang','Terminal Pulo Gebang to Green Pramuka City')
+text(GX-30,gy1-86,'Terminal Pulo Gebang → Green Pramuka City',20,cg,weight='600')
+text(GX-30,gy1-66,'11 toward Kampung Melayu, 13 stops, 55 min sched.; change; 10 ↑ Tanjung Priok, 4 stops, 16 min.',14)
+text(GX-30,gy1-48,'BRT corridors only, one change. The feed lists 11 and 10 all day; real early hours not verified.',14)
+line(GX,gy0,GX,gy1,c11)
+for i,nm in enumerate(n11):
+ yy=gy0-i*GST;big=i in (0,12);_ring2(GX,yy,c11,big);text(GX+23,yy+6,nm,17,weight='600' if big else 'normal')
+ if i%4==1:tri(GX,yy-GST/2,c11,True)
+add(f'<path d="M {GX-12} {gy1} L 152 {gy1} L 152 466 L 142 466" fill="none" stroke="currentColor" opacity=".55" stroke-width="3" stroke-dasharray="5 7"/>')
+add(f'<path d="M 148 457 L 138 466 L 148 475" fill="none" stroke="currentColor" stroke-width="3"/>')
+text(GX+215,gy1+2,'walk ~90 m, change to 10 ↑',14);text(GX+215,gy1+19,'Tanjung Priok (left column), fare unverified',14)
+mv_close()
 # Option A note sits beside the 6 / Ragunan stations it explains (rider, 23 Nov 2026),
 # in the empty area left of the corridor 6 spine; right edge kept clear of the spine.
 AX,AY=1280,1560

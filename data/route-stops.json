@@ -1418,6 +1418,114 @@
           "sequence": 52
         }
       ]
+    },
+    {
+      "route": "11",
+      "trip": "11-R03",
+      "direction": "Kampung Melayu (boarded at Pulo Gebang, off at Flyover Jatinegara)",
+      "checked": "2026-11-29",
+      "source": "TransJakarta operator GTFS (https://gtfs.transjakarta.co.id/files/file_gtfs.zip), downloaded 29 Nov 2026 (sha256 6f0c4f91...c297), trip 11-R03; scheduled pattern, not live service. Terminal Pulo Gebang to Flyover Jatinegara.",
+      "stops": [
+        {
+          "id": "G00513",
+          "name": "Pulo Gebang",
+          "sequence": 1
+        },
+        {
+          "id": "G00517",
+          "name": "Walikota Jakarta Timur",
+          "sequence": 2
+        },
+        {
+          "id": "G00519",
+          "name": "Penggilingan",
+          "sequence": 3
+        },
+        {
+          "id": "G00521",
+          "name": "Flyover Pondok Kopi",
+          "sequence": 4
+        },
+        {
+          "id": "G00523",
+          "name": "Simpang Buaran",
+          "sequence": 5
+        },
+        {
+          "id": "G00527",
+          "name": "Buaran",
+          "sequence": 6
+        },
+        {
+          "id": "G00529",
+          "name": "Kampung Sumur",
+          "sequence": 7
+        },
+        {
+          "id": "G00534",
+          "name": "Klender",
+          "sequence": 8
+        },
+        {
+          "id": "G00538",
+          "name": "Stasiun Klender",
+          "sequence": 9
+        },
+        {
+          "id": "G00541",
+          "name": "Cipinang",
+          "sequence": 10
+        },
+        {
+          "id": "G00545",
+          "name": "Flyover Cipinang",
+          "sequence": 11
+        },
+        {
+          "id": "G00549",
+          "name": "Pasar Enjo",
+          "sequence": 12
+        },
+        {
+          "id": "G00553",
+          "name": "Flyover Jatinegara",
+          "sequence": 13
+        }
+      ]
+    },
+    {
+      "route": "10TP",
+      "trip": "10-R02",
+      "direction": "Tanjung Priok (Flyover Jatinegara to Kayu Putih Rawasari)",
+      "checked": "2026-11-29",
+      "source": "TransJakarta operator GTFS (https://gtfs.transjakarta.co.id/files/file_gtfs.zip), downloaded 29 Nov 2026 (sha256 6f0c4f91...c297), trip 10-R02; scheduled pattern, not live service. Boards at the Flyover Jatinegara platform G00458, about 90 m from the corridor 11 stop G00553.",
+      "stops": [
+        {
+          "id": "G00458",
+          "name": "Flyover Jatinegara",
+          "sequence": 1
+        },
+        {
+          "id": "G00461",
+          "name": "Pisangan",
+          "sequence": 2
+        },
+        {
+          "id": "G00463",
+          "name": "Utan Kayu Rawamangun",
+          "sequence": 3
+        },
+        {
+          "id": "G00467",
+          "name": "Pemuda Pramuka",
+          "sequence": 4
+        },
+        {
+          "id": "G00471",
+          "name": "Kayu Putih Rawasari",
+          "sequence": 5
+        }
+      ]
     }
   ],
   "extension_feed_sha256": "6f0c4f9161f3e930efe72d0cefc205dcbcb5fd74d9b8f013a3343d23131fc297",

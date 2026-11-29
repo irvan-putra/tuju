@@ -17,8 +17,7 @@ ride timer with stop-to-stop estimate, optional GPS distance) and Review (walk-r
   and halte.id. Route patterns and temporary stops can change - this is an
   overview map, not live arrival information.
 
-Releases are GitHub pre-releases carrying `tuju-vX.Y.Z.apk` and its
-`.sha256` sidecar, and are listed on the family gallery at
+Releases are GitHub pre-releases carrying only `tuju-vX.Y.Z.apk` (GitHub's asset digest is the checksum), and are listed on the family gallery at
 https://vanipy.com/kaji/apk/.
 
 License: AGPL-3.0 (see LICENSE).

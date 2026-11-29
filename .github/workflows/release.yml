@@ -77,14 +77,13 @@ jobs:
           EXPECTED=$(printf 'android.permission.ACCESS_COARSE_LOCATION\nandroid.permission.ACCESS_FINE_LOCATION')
           if [ "$PERMS" != "$EXPECTED" ]; then echo "unexpected permissions:"; echo "$PERMS"; exit 1; fi
           cp "$APK" "tuju-v${VER}.apk"
-          sha256sum "tuju-v${VER}.apk" | tee "tuju-v${VER}.apk.sha256"
+          sha256sum "tuju-v${VER}.apk"   # logged only; no sidecar asset, GitHub's asset digest is the checksum
       - name: Upload candidate APK for the byte check
         uses: actions/upload-artifact@v4
         with:
           name: candidate-apk
           path: |
             android/tuju-v${{ steps.v.outputs.version }}.apk
-            android/tuju-v${{ steps.v.outputs.version }}.apk.sha256
           retention-days: 1
 
   candidate-bytes:
@@ -115,7 +114,7 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           VER="${{ needs.release.outputs.version }}"
-          cp "dist/tuju-v${VER}.apk" "dist/tuju-v${VER}.apk.sha256" .
+          cp "dist/tuju-v${VER}.apk" .
           cat > notes.md <<NOTES
           tuju ${VER}: the combined busway-route overview map from https://vanipy.com/tuju/ as an offline app with three tabs (Home map, Meter, Review) - pinch to zoom, drag to pan. Map bundled in the app; no network. Signed with the tuju key (certificate SHA-256 ${EXPECTED_CERT_SHA256}).
 
@@ -205,9 +204,9 @@ jobs:
 
           Pixel 6 / API 34 emulator checks cover map fit, actual pinch zoom and dragging. Not tested on a physical Samsung. Same package and pinned signing certificate as 0.1.0; intended as an in-place update.
 
-          SHA-256 of the APK is in the attached .sha256 file.
+          GitHub shows the APK's SHA-256 on the release asset.
           NOTES
-          gh release create "v${VER}" "tuju-v${VER}.apk" "tuju-v${VER}.apk.sha256" \
+          gh release create "v${VER}" "tuju-v${VER}.apk" \
             --title "tuju ${VER}" --notes-file notes.md --prerelease --target "${GITHUB_SHA}"
 
   verify:

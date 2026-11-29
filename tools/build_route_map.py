@@ -187,6 +187,7 @@ line(630,y6+12,630,y6+110,'#888',True)
 # Alias carried by the left-side note below; keep clear of the 6 tail.
 text(585,y6+174,'7E',22,COL['7E'],anchor='end',weight='600')
 y7=chain('7E',630,y6+120,60,transfers=['B07989P','B01062P'])
+y7e=y7  # 7E row anchor for the Gojek hop; y7 is reused later by the Pulo Gebang/Jakarta ride blocks
 # The 7E continues toward Kampung Rambutan past the Arkadia stop.
 line(630,y7+12,630,y7+268,COL['7E'])
 # The road between the two 7E sides by the venue (firsthand 18 Nov 2026):
@@ -653,7 +654,7 @@ text(80,218,'on this service / loop headsign.',15,anchor='end')
 text(193,uky-16,'7F ↑ branches to Flyover Raya Bogor',15)
 # Deliberately NOT a guaranteed paid-area connection from 7E to 7F: a separate Gojek hop.
 gy=ry+80
-add(f'<path d="M 1324 {y7-43} Q 1720 {y7-43} 1720 {y7+90} L 1720 {gy} L {fx} {gy} L {fx} {fy+12}" fill="none" stroke="currentColor" opacity=".6" stroke-width="3" stroke-dasharray="5 7"/>')
+add(f'<path d="M 1324 {y7e-43} Q 1720 {y7e-43} 1720 {y7e+90} L 1720 {gy} L {fx} {gy} L {fx} {fy+12}" fill="none" stroke="currentColor" opacity=".6" stroke-width="3" stroke-dasharray="5 7"/>')
 tri(fx,fy+60,'#6536b0',up=True)
 text(280,gy+70,'B · bridge to far-side pickup → Gojek to Flyover Raya Bogor',34,weight='600')
 text(280,gy+120,'Gojek fare/time and 7F boarding access unverified.',32)

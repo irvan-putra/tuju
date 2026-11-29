@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   source-gate:
-    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@a1b9da160d3b5140c3e1bd8b3aa106c0a8f4b4e7
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@f26b2437566ab3b8ef16d220d143699b320fd95b
     with:
       app: tuju
       published: false
@@ -41,7 +41,7 @@ jobs:
   candidate-bytes-gate:
     if: github.event_name == 'workflow_dispatch'
     needs: build-debug-apk
-    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@a1b9da160d3b5140c3e1bd8b3aa106c0a8f4b4e7
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@f26b2437566ab3b8ef16d220d143699b320fd95b
     with:
       app: tuju
       published: false
@@ -49,7 +49,7 @@ jobs:
 
   verify-live-release:
     if: github.event_name == 'workflow_dispatch'
-    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@a1b9da160d3b5140c3e1bd8b3aa106c0a8f4b4e7
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@f26b2437566ab3b8ef16d220d143699b320fd95b
     with:
       app: tuju
       published: true

@@ -17,7 +17,7 @@ jobs:
     # patuh pre-publish source gate: package, version format, label,
     # permission/license drift, family icon geometry, badge reads the
     # candidate version. A failure stops the release before anything builds.
-    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@a1b9da160d3b5140c3e1bd8b3aa106c0a8f4b4e7
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@f26b2437566ab3b8ef16d220d143699b320fd95b
     with:
       app: tuju
       published: false
@@ -91,7 +91,7 @@ jobs:
     # patuh checks the built APK's actual bytes (packaged icon badge) before
     # anything is published. This is the preventive boundary.
     needs: release
-    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@a1b9da160d3b5140c3e1bd8b3aa106c0a8f4b4e7
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@f26b2437566ab3b8ef16d220d143699b320fd95b
     with:
       app: tuju
       published: false
@@ -214,7 +214,7 @@ jobs:
     # post-publish: verifies the live release (tag, APK name, checksum,
     # gallery card, downloaded sha256, packaged icon). Detects, cannot undo.
     needs: publish
-    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@a1b9da160d3b5140c3e1bd8b3aa106c0a8f4b4e7
+    uses: irvan-putra/patuh/.github/workflows/release-gate.yml@f26b2437566ab3b8ef16d220d143699b320fd95b
     with:
       app: tuju
       published: true

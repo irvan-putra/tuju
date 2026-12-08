@@ -20,6 +20,12 @@ ride timer with stop-to-stop estimate, optional GPS distance) and Review (walk-r
 Releases are GitHub pre-releases carrying only `tuju-vX.Y.Z.apk` (GitHub's asset digest is the checksum), and are listed on the family gallery at
 https://vanipy.com/kaji/apk/.
 
+## Roadmap
+
+Ideas, not built yet.
+
+- **Journey pill (idea).** While the journey meter runs on Android 16, show a Live Update (promoted ongoing notification): elapsed time against the stop-to-stop estimate as the status-bar chip, with an Arrived/Stop action. The pill lives only for a real, user-started journey (meter on) and ends when the journey does; below Android 16 it degrades to a normal ongoing notification. GPS stays opt-in and screen-on-only as it is today. Background: [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/). Nothing built.
+
 License: AGPL-3.0 (see LICENSE).
 
 ---

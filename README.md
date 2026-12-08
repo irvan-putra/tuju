@@ -18,7 +18,7 @@ ride timer with stop-to-stop estimate, optional GPS distance) and Review (walk-r
   overview map, not live arrival information.
 
 Releases are GitHub pre-releases carrying only `tuju-vX.Y.Z.apk` (GitHub's asset digest is the checksum), and are listed on the family gallery at
-https://vanipy.com/kaji/apk/.
+https://vanipy.com/kaji/apk/. Updates are manual: install the latest APK over the existing app; there is no in-app updater.
 
 ## Roadmap
 

@@ -3,7 +3,8 @@
 Stop names, IDs and order are from the TransJakarta operator GTFS feed:
 https://gtfs.transjakarta.co.id/files/file_gtfs.zip
 
-Downloaded and checked 18 November 2026. `route-stops.json` records the feed's
+Downloaded and checked 18 November 2026, re-downloaded 10 December 2026 for the
+Cik Ditiro venue check (4C-R09 / 4C-R10). `route-stops.json` records the feed's
 SHA-256, selected trip IDs, exact stop IDs and original sequence numbers. Only
 relevant segments are retained; the full feed is not bundled. These are scheduled
 patterns, not proof a bus is operating now. Never reverse a sequence to invent the
@@ -21,6 +22,15 @@ return journey. The selected patterns matter:
   Other variants differ. Operator notice independently confirms Matraman 3 rather
   than Simpang Matraman for the 5M boarding:
   https://transjakarta.co.id/berita/penyesuaian-rute-kampung-melayu-tanah-abang-via-cikini-5m
+- 4C to Menteng, for Kopi Se-Indonesia Signature Menteng (Jl. Teuku Cik Ditiro 51,
+  added 10 Dec 2026): the same `4C-R09` trip serves **Gedung Wanita** (`B00604P`),
+  11 stops and about 23 minutes scheduled from Pramuka BPKP 2, and that is the
+  closest 4C alight for the venue (~210 m on foot, Google walking). The homebound
+  direction is `4C-R10`: walk ~450 m to **Surabaya** (`B05564P`) and ride to
+  Pramuka BPKP 1, about 21 minutes. `4C-R10` does not serve Gedung Wanita, so the
+  return is a different stop, not a reversed outbound leg. The 5M loop stop
+  Teuku Cik Ditiro (`B05730P`) is ~30 m from the door but needs a change from the
+  4C at Masjid Jami Matraman. Feed re-downloaded and checked 10 December 2026.
 - Turnaround (drawn in the all-stops map - the 7E leg continues past Gabus Raya
   to Flyover Raya Bogor and the Ragunan-bound return runs back up the left side
   past Baung to Phe Tower Kebagusan beside the venue; a single venue marker

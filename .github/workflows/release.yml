@@ -103,6 +103,10 @@ jobs:
     env:
       EXPECTED_CERT_SHA256: "0A53B9A50A4487772E138F6FE24591FACAE97A5D6DDA97D31E8370B8DD0A2CB4"
     steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: android/release-notes
+          persist-credentials: false
       - uses: actions/download-artifact@v4
         # run steps here default to working-directory android/, so land the
         # artifact where those steps look
@@ -110,102 +114,22 @@ jobs:
       - name: Publish pre-release
         env:
           GH_TOKEN: ${{ github.token }}
-          # no checkout in this job: gh needs explicit repository context
+          # gh needs explicit repository context
           GH_REPO: ${{ github.repository }}
         run: |
           VER="${{ needs.release.outputs.version }}"
           cp "dist/tuju-v${VER}.apk" .
-          cat > notes.md <<NOTES
-          tuju ${VER}: the combined busway-route overview map from https://vanipy.com/tuju/ as an offline app with three tabs (Home map, Meter, Review) - pinch to zoom, drag to pan. Map bundled in the app; no network. Signed with the tuju key (certificate SHA-256 ${EXPECTED_CERT_SHA256}).
-
-          0.2.35 cleans up the web Home page as asked by Irvan on 26 Nov 2026: the visible title and the "Schematic, not to scale" text with its checklist link are gone (the Review tab replaces that link) and the Android download and release-notes links moved to the bottom of the page. The app map page loses the same text. The Meter page loses its title and the inner Journey meter heading, and the Review page loses its title. Map, meter and checklist are unchanged. Physical-phone installation remains unverified.
-
-          0.2.34 puts the journey meter on its own page and adds three tabs, Home, Meter and Review, at the top of every page (web and app), as asked by Irvan on 26 Nov 2026. The map, the meter and the walk-review checklist are unchanged. Physical-phone installation remains unverified.
-
-          0.2.33 removes every destination section from the web page (Arkadia, Markas Indonesia, Central Park, Plaza Festival with the IDSW access guideline, Bakoel Koffie, The Breeze BSD, Grand Indonesia, BINUS and Mall Alam Sutera) and the sources footer, as asked by Irvan on 26 Nov 2026. The route planner, the combined map and the journey meter stay. The removed text is archived in data/removed-destination-sections-2026-11-26.html and in the 0.2.32 source.
-
-          0.2.32 removes the "Notes on the map" block from the bottom of the map, as asked by Irvan on 26 Nov 2026. The map and every on-map label stay, including the 12P to corridor 10 "no second fare" label. The removed text is kept in data/map-reading-notes.html and in the 0.2.31 source.
-
-          0.2.31 removes the Enlarge map control and the Map notes card and the 7E paragraph from the web page. Their content (walk and return notes for each destination, the Mall Kelapa Gading home section, the 12P to 10 no-second-fare note and the 7E / S Parman fact) now sits on the map itself as a notes block below the network, in the web page and in the app.
-
-          0.2.30 removes two intro texts from the web page (the destination list under the title and the All routes at a glance heading and paragraph), as asked by Irvan on 26 Nov 2026. The map and everything else are unchanged.
-
-          0.2.29 marks the 12P to corridor 10 transfer at Sunter Kelapa Gading as needing no second fare, as reported by Irvan from riding it on 26 Nov 2026. Other fares, gates, crossings and walks stay unverified.
-
-          0.2.28 moves the Mall Kelapa Gading main option's get-off stop from Pemuda Pramuka to Kayu Putih Rawasari, the stop before it on corridor 10 and the one with the ~230 m walk home (rider correction, 26 Nov 2026). 12P then 10 is now 5 stops, about 26 min scheduled from Sunter Kelapa Gading. The 12P to corridor 10 transfer at Sunter Kelapa Gading is marked as inside the paid area, as confirmed by Irvan on 26 Nov 2026. A second fare, gates and walks remain unverified. Icon badge reads 0.2.28. Physical-phone installation remains unverified.
-
-          0.2.27 merges the Mall Kelapa Gading routes into the main map. They are no longer a separate block: 12P, JAK.61 and JAK.59 start at the mall stop at the top of the map and join the corridor 10 and corridor 4 columns at their real stops, so those stops are drawn once. Green rings mark where each option gets off (Pemuda Pramuka on the 10, Simpang Pramuka 2 on the 4). Stops, times and caveats are unchanged: scheduled times only, and fares, gates, the crossing between the two Sunter Kelapa Gading platforms and all walks are unverified. The map is taller, not wider. Icon badge reads 0.2.27. Physical-phone installation remains unverified.
-
-          0.2.26 corrects the Mall Kelapa Gading routes home. The mall is a TransJakarta stop served by 12P and four JAK feeders (0.2.25 wrongly said there was no stop). The main option is now 12P to Sunter Kelapa Gading, then corridor 10 toward PGC to Pemuda Pramuka, a short walk from Pramuka BPKP 2. The JAK.61 and JAK.59 options with the 4 stay as alternatives. Scheduled times from the operator GTFS (26 Nov 2026); fares, gates, crossings and walks are unverified.
-
-          0.2.25 adds the two ways home from Mall Kelapa Gading: JAK.61 to Pulo Gadung 5 then the 4, or JAK.59 to Simpang Arion then the 4, both ending at Simpang Pramuka 2 near Pramuka BPKP 2. Every stop is drawn from the operator GTFS (26 Nov 2026), with scheduled times only, and the fare, gate and crossing at each change are marked unverified.
-
-          0.2.24 adds Autograph Tower (Thamrin Nine / Academy @ UC) and Centennial Tower to the combined map and offline readable route notes, with separate outbound / return walks. The Tosari and Denpasar direction stops are kept distinct. Maps walking estimates, stairs, restricted access, Cawang interchange and service limits remain visible. No personal event schedule is included.
-
-          0.2.23 adds a J.CO Reserve (AI Hotel Thamrin) destination pin at Tosari: out via 4C to Tosari 3 (~700 m walk), home from Tosari 2 (~200 m), with dashed walk links forking off the Grand Indonesia stubs into a shared trunk.
-
-          0.2.22 recomputes the one-go review loop for public transit instead of driving: Google Maps transit directions with a fewer-transfers preference, every stop order checked on transit time, and the fewest-transfer order published (5 transfers, about 9 hours in transit) with per-leg routes and transfer counts.
-
-          0.2.21 adds the one-go review loop to the walk-review screen: the nine physical stops (the twelve items collapse in Alam Sutera) in the shortest round-trip order from the Pramuka start, with per-leg and total road distance/time labeled as estimates.
-
-          0.2.20 groups the walk-review checklist by route with filter chips and sorts it nearest-first from the Pramuka home start, with a straight-line distance on each item. Answers and the copy-back format are unchanged, and the screen stays fully offline in the app.
-
-          0.2.19 adds the walk-review screen: a second offline page listing everything the map still marks unverified (the BINUS / Mall Alam Sutera crossing, sidewalks, gates and stops, the Senayan S61 access, and standing items elsewhere), each with a Confirmed / Not there / Partly status and a note field, and a Review text button that copies the results in the same copy-back format as the layout editor. The map itself is unchanged from 0.2.18 plus the day's user-feedback fixes: the de-tangled Pasar Rumput-Halimun-Galunggung cluster, 5M shared stops as rings, the straightened 5M join at Megaria with its transfer note, grounded BINUS walk links, and the Kuningan Madya ring connection.
-
-          0.2.18 applies another round of Irvan's layout feedback. The two 5M direction columns now sit side by side like the S11 and S16 pairs, with the Bakoel Koffie note reconnected to both its stops (Farmasi RP Soeroso out, Kantor Pos Cikini home). The S61 block at Bundaran Senayan sits beside the network with a widened pair and straight walk links, and its header notes are re-broken into three lines and reordered so they stay clear of the Ragunan destination pin. The Kayu Putih Rawasari terminus headers and notes get their space back, and the Gojek walk link and bridge labels no longer cross stop labels. Stops, routes and access caveats are unchanged.
-
-          0.2.17 applies three placements from Irvan's layout feedback: the Bakoel Koffie destination and its notes now sit between the two 5M columns with shorter walk links, the Grand Indonesia destination and notes sit beside Tosari with shorter walk links (the outbound link hops the return line), and the whole Alam Sutera S61 block sits under the Bundaran Senayan lines with its walk links re-anchored and its headers kept clear of them. Stops, routes and access caveats are unchanged.
-
-          0.2.16 gives the 7F branch a clear arc over the 9/10 return line and the Matraman 3 link a clear arc over the 4C outbound line, so neither reads as a join. The Cawang Sentral note now says the 10 and 9 outbound platforms have different GTFS platform IDs and that the paid-area interchange is not verified, replacing the older same-halte claim.
-
-          0.2.15 draws the Central Park 9 and 10 columns as two close parallel direction lines too: outbound on the right, the return on the left from GTFS trips 9-R02 and 10-R02 with their own stop names and order and no pairing. The two Cawang Sentral stops on the return are shown separately, with the interchange between them marked unverified. The 7F branch now leaves in a gap between labels, and the S61 outbound link clears its label.
-
-          0.2.14 fixes two findings on 0.2.13: the 5M branch now hops cleanly over the 4C homebound line, and the shared 4C and 5M middle line has its own stop markers and direction arrows. The 6 stop labels beside the 4D return line now sit clear of it.
-
-          0.2.13 draws red 4C and purple 5M as two close parallel direction lines too: outbound on the left with labels outside left, homebound on the right with labels outside right, and the shared 4C and 5M section as a middle line. Each direction keeps its own stop order, with no stop pairing by distance. Existing walks and links are kept.
-
-          0.2.12 draws S11 and S61 as two close parallel direction lines, each with its own stop markers and labels outside, after rider feedback that one shared circle implied the opposite-direction stops are the same boarding point. Each direction keeps its own stop order. The Central Park walk now splits into a walk to the outbound boarding stop and a walk home from the return stop. The map is shorter again.
-
-          0.2.11 draws S11 and S61 stops on one row only when they are the same named station on opposite sides (for example Warung Mangga 1 and 2). Differently named stops now keep their own rows, because distance alone does not show they share a boarding point. The map is about 500 units taller.
-
-          0.2.10 moves the 4D return line and the Halimun and 4-to-6 notes so no route line crosses a station label around Galunggung, Setiabudi Integritas and Kuningan Madya.
-
-          0.2.9 tightens the map layout: S11 and S61 move into the empty left and lower areas (map is about 22% shorter), crossing hops drop from 9 to 3, walking links and notes keep clear of text, S11 and S61 out and return stops share one spine matched by GTFS coordinates, and corridor 9 / 10 gains a return leg from GTFS trips 9-R02 and 10-R02. Option A and B notes sit beside the stations they describe.
-
-          0.2.8 widens the spacing between parallel lines on the combined map, after rider feedback that same-color parallels and dotted walking links beside route lines were hard to tell apart: the 7A overlay no longer merges with the 7E return column, the 5M shared section sits visibly beside the red 4C spine, the Grand Indonesia walking links move further off both red spines, the S61 and Central Park walking connectors get their own corridors clear of the route columns, the 4D return line steps off the corridor 6 spine, and the Flyover direction-switch walk starts clear of the 7E column. Route colors, stops, joins, the enlarged notes, portrait layout, journey meter and optional GPS are unchanged. Icon badge reads 0.2.8. Physical-phone installation and real GPS remain unverified.
-
-          0.2.7 enlarges the central map annotations, moves walking connectors clear of the notes, and adds schematic line hops at nonconnecting crossings. The same walking and return notes are also available as normal 16 px text without zoom on the web and in the offline app. Actual transfers keep their station joins. The portrait layout, straight red 4C spines, purple 5M branches, all destinations, directional stops, journey meter and optional GPS remain. Icon badge reads 0.2.7. Physical-phone installation and real GPS remain unverified.
-
-          0.2.6 makes the combined map portrait, stacking S11 and S61 below the earlier network. Both red 4C directions are straight spines; purple 5M branches from SMPN 8 and rejoins at Megaria, with the same stop sequences. New BINUS Alam Sutera main-building and mall-extension markers have separate walking connections. Ride 4C to Bundaran Senayan 1, walk to the BRT halte, then S61 toward Alam Sutera to Forest Park. Return S61 boards at the different Mall stop toward Blok M, with a separate walk to Bundaran Senayan 2 for 4C toward JIEP. The main building and mall extension are parts of the same BINUS Alam Sutera operation in different buildings, not separate universities. Walking estimates vary by entrance: main building about 580 m out / 620 m home; extension Maps pin about 1.0 km out / 790 m home. Pedestrian conditions, crossings and gate access remain unverified on site. Every prior destination, directional intermediate stop, journey meter and optional GPS is retained. Icon badge reads 0.2.6. Physical-phone installation and real GPS remain unverified.
-
-          0.2.5 adds The Breeze BSD via S11 from Central Park and direct 4C to Grand Indonesia, including independently sourced returns and intermediate stops on the same connected map. S11 ends at Serpong BSD: The Breeze needs a substantial 2.2 km / 29 min final walk, whose pedestrian conditions remain unverified on site. The 4C return rejoins the existing Megaria homebound spine. The map is wider to preserve readable labels at zoom. Journey meter adds the new selected legs; existing optional GPS behavior and permissions are unchanged. Icon badge reads 0.2.5. Physical-phone installation remains unverified.
-
-          0.2.0 adds the journey meter below the map: start/stop ride timer with start and end stop selection per leg, plus optional GPS distance - off by default, the location permission is asked only when you switch GPS on, tracking runs only while the screen is open, and everything stays on the device. New: script enabled for the meter, ACCESS_FINE_LOCATION/ACCESS_COARSE_LOCATION declared (runtime-asked, optional features).
-
-          0.2.1 grounds the comparison in operator data: straight-line stop-to-stop distance from official GTFS stop coordinates (feed of 21 Nov 2026) and scheduled minutes from the referenced timetable trips for the outbound legs. Return legs and 4D have no referenced trip, so they report distance only where coordinates match, and nothing is invented - uncovered figures say not measured. Emulator checks: meter DOM journey run, GPS toggle and a meter screenshot, on top of map fit/pinch/pan. Real GPS fixes and a physical Samsung remain untested.
-
-          0.2.2 adds the official IDSW 2026 access guideline (idsw.dev/access-guideline, checked 21 Nov 2026) below the meter: the Sunday 22 Nov Car Free Day window and its registration impact, nearest LRT / Transjakarta Rasuna Said stops, the final JPO walk, ride-hailing pins, parking advice and e-money / peak-hour tips. The source link is kept as plain text; the app stays offline with no network permission. Map, journey meter and GPS behavior unchanged.
-
-          0.2.4 adds Bakoel Koffie (Cikini, Menteng) as a fifth destination: the combined map marks the Farmasi RP Soeroso alighting stop on the existing 5M leg with the venue and its ~100 m walk, and the page gains the venue card, the one-transfer ride there (4C to Tugu Proklamasi, 5M via Cikini to Farmasi RP Soeroso) and the one-transfer ride home (5M from Kantor Pos Cikini to Megaria, 4C to Pramuka BPKP 1), all from the operator GTFS feed checked 22 Nov 2026. Route geometry elsewhere, journey meter and GPS behavior unchanged.
-
-          0.2.3 draws the official venue access into the combined map itself, at the 4D Rasuna Said terminus: the LRT Rasuna Said marker sharing the same JPO walk, the official final walk into the Gedung PPHUI complex, and the Sunday 22 Nov Car Free Day window (no car/motorbike gate drop-off 05:30-09:00; LRT + 6/6A keep running). Route geometry, journey meter and GPS behavior unchanged.
-
-          Shows every intermediate stop on the selected outbound routes (4 via Saharjo, 6, 7E toward Kampung Rambutan, 10, 9 toward Pluit, 4C and 5M via Cikini), sourced from the TransJakarta operator GTFS checked 18 November 2026. The earlier 0.1.4 adds the 4D branch to Rasuna Said (Plaza Festival), drawn as a branch off the shared first ten stops of corridor 4; the 4D stop list is from jaGOdetabek and halte.id, not GTFS. Route patterns and temporary stops may change; this is not live arrival information. Paid-area/fare uncertainties remain visible.
-
-          0.1.5 embeds both Arkadia homebound options in the offline map: Arkadia-side 7E to Ragunan, 6 to Galunggung, 4 to Simpang Pramuka 1; or opposite-side Gojek to Flyover Raya Bogor, 7F to Kayu Putih Rawasari. Actual directional stop sequences are from Catenary GTFS rendering; terminal access/fare continuity, 7F hours and ride times remain caveated.
-
-          0.1.6 integrates those return choices into the top network itself, with northbound arrows and transfer links. No separate lower homebound panel. All directional stop lists and service/fare caveats remain.
-
-          0.1.7 merges the shared outbound/homebound 4 and 6 station areas into a single two-way spine. Only the different 4 approach and Flyover Kuningan branch locally; the distinct roadside 7E stops and all access/fare/service caveats stay visible.
-
-          0.1.8 moves the Gojek / 7F homebound option to the far left, beside the venue-side 7E return column. Same stops, directions and caveats; the Gojek hop is drawn as a separate dashed link below the network.
-
-          0.1.9 merges the shared 10 outbound and 7F homebound station areas (Kayu Putih Rawasari, Pemuda Pramuka, Utan Kayu Rawamangun) into one two-way spine, like the 4 / 6 spine: only the different stops branch, 10 toward Cawang Sentral and 7F toward Flyover Raya Bogor. 7F order per Catenary's GTFS rendering (18 Nov 2026), cross-checked with an e-kompas route listing. The launcher icon version badge now matches the release (0.1.8 still showed 0.1.7). All service, access and fare caveats stay visible.
-
-          Pixel 6 / API 34 emulator checks cover map fit, actual pinch zoom and dragging. Not tested on a physical Samsung. Same package and pinned signing certificate as 0.1.0; intended as an in-place update.
-
-          GitHub shows the APK's SHA-256 on the release asset.
-          NOTES
+          # Body = this version's own notes file only. Older versions are never
+          # repeated here. A missing notes file stops the release.
+          NOTESFILE="release-notes/${VER}.md"
+          [ -s "$NOTESFILE" ] || { echo "missing $NOTESFILE: write this version's notes first"; exit 1; }
+          {
+            echo "tuju ${VER}: offline busway-route overview map (Home map, Meter, Review), bundled in the app, no network."
+            echo
+            cat "$NOTESFILE"
+            echo
+            echo "Signed with the tuju key (certificate SHA-256 ${EXPECTED_CERT_SHA256}). GitHub shows the APK's SHA-256 on the release asset."
+          } > notes.md
           gh release create "v${VER}" "tuju-v${VER}.apk" \
             --title "tuju ${VER}" --notes-file notes.md --prerelease --target "${GITHUB_SHA}"
 

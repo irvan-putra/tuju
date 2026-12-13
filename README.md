@@ -24,7 +24,7 @@ https://vanipy.com/kaji/apk/. Updates are manual: install the latest APK over th
 
 Ideas, not built yet.
 
-- **Journey pill (idea).** While the journey meter runs on Android 16, show a Live Update (promoted ongoing notification): elapsed time against the stop-to-stop estimate as the status-bar chip, with an Arrived/Stop action. The pill lives only for a real, user-started journey (meter on) and ends when the journey does; below Android 16 it degrades to a normal ongoing notification. GPS stays opt-in and screen-on-only as it is today. Background: [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/). Nothing built.
+- **Journey pill (idea).** While the journey meter runs on Android 16, show a Live Update (promoted ongoing notification): elapsed time against the stop-to-stop estimate as the status-bar chip, with an Arrived/Stop action. The pill lives only for a real, user-started journey (meter on) and ends when the journey does; below Android 16 it degrades to a normal ongoing notification. GPS stays opt-in and screen-on-only as it is today. Background: [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/). Nothing built. Tracked as issue #3.
 
 License: AGPL-3.0 (see LICENSE).
 

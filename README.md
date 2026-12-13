@@ -4,6 +4,8 @@ Offline TransJakarta busway-route overview map for one fixed set of routes.
 Three tabs: Home (the map: pinch to zoom, drag to pan), Meter (journey meter:
 ride timer with stop-to-stop estimate, optional GPS distance) and Review (walk-review checklist).
 
+The roadmap is the [Roadmap](#roadmap): one line per item, each pointing at its issue.
+
 - **Web:** `index.html` (Home), `meter/index.html` and `review/index.html`, published at https://vanipy.com/tuju/
 - **Android:** `android/` wraps the same map and meter as an offline app
   (`com.vanipy.tuju`). Everything is bundled; the app has no network

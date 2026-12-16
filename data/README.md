@@ -140,3 +140,29 @@ extension_feed_sha256 records this download. No network or permission change.
 ## Return legs for corridor 9 / 10 and shared S11 / S61 spines
 
 `return-central-park.json` lists the return stops for 9 (GTFS trip 9-R02, Tanjung Duren Arah Timur to Cawang Sentral) and 10 (10-R02, Cawang Sentral to Kayu Putih Rawasari), read from the operator GTFS feed dated 2026-11-20. They are direction-specific trips, not the outbound list reversed. The map draws S11 and S61 outbound and return stops on one spine when their GTFS coordinates are within about 130 m (outbound labels right, return labels left). Stops farther apart keep separate rows. Co-located rows are not claimed to be one boarding point. The red 4C and 5M out/return columns are not yet merged this way.
+
+## Senayan Park (Pulau Satu), 16 December 2026
+
+The 20 December ceremony venue, Jl. Gerbang Pemuda No. 3, Gelora. The operator
+feed was re-downloaded the same day and is byte-identical to the 20 November file
+(SHA-256 `6f0c4f91...`, already recorded here as `extension_feed_sha256`), so no
+stop sequence in `route-stops.json` changed. The nearest stops were computed from
+the feed's own coordinates against the venue at -6.21252, 106.80386 (OpenStreetMap
+"Senayan Park", Jalan Gerbang Pemuda, Gelora, Tanah Abang):
+
+- **Gelora Bung Karno 1** (`B00611P`), on `4C-R09` toward Bundaran Senayan: 21
+  stops and about 52 minutes scheduled from Pramuka BPKP 2.
+- **Gelora Bung Karno 2** (`B00612P`), on the homebound `4C-L05` loop: 23 stops
+  and about 53 minutes to Pramuka BPKP 1.
+- **Taman Ria** (`B05648P`) is the closest stop of all, about 180 m, but only the
+  feeders 1B, 1F and 8N serve it: a second fare, and 1F reaches it only on its
+  eastbound half.
+- **Gerbang Pemuda** (`G00077` westbound, `G00080` eastbound; corridor 9 plus
+  1W, 3F, 7R, 9A, 10H, S61, T31) is about 1.3 km on foot and needs a change at
+  Cawang Sentral; 10 to Cawang Sentral then 9 is roughly 20 minutes longer than
+  the one-seat 4C.
+
+Walking distances are OSM foot routing (routing.openstreetmap.de), 16 December
+2026: 1.78 km / 24 min from Gelora Bung Karno 1 and 1.70 km / 23 min from Gelora
+Bung Karno 2, both along the GBK ring road. They have not been walked on the
+ground. No gate, paid-area or fare claim is added beyond the single 4C fare.

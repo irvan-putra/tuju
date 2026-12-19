@@ -150,6 +150,7 @@ class StopMapTest(unittest.TestCase):
             r"var TUJU_SEGMENTS = (\[.*?\]);\s*/\* journey-segments:end", t, _re.S
         )
         self.assertIsNotNone(m, "journey segment list missing from meter/index.html")
+        assert m is not None  # narrows the type for the checker
         segs = json.loads(m.group(1))
         expected = [
             {
@@ -176,11 +177,11 @@ class StopMapTest(unittest.TestCase):
         import re as _re
 
         t = (ROOT / "meter/index.html").read_text()
-        segs = json.loads(
-            _re.search(
-                r"var TUJU_SEGMENTS = (\[.*?\]);\s*/\* journey-segments:end", t, _re.S
-            ).group(1)
+        found = _re.search(
+            r"var TUJU_SEGMENTS = (\[.*?\]);\s*/\* journey-segments:end", t, _re.S
         )
+        assert found is not None
+        segs = json.loads(found.group(1))
         for s in segs:
             n = len(s["stops"])
             if s["coords"] is not None:
@@ -226,7 +227,9 @@ class StopMapTest(unittest.TestCase):
         for p, cur in pages.items():
             page = (ROOT / p).read_text()
             self.assertEqual(page.count('class="tuju-tabs"'), 1, p)
-            nav = re.search(r'<nav class="tuju-tabs".*?</nav>', page, re.S).group(0)
+            tabs = re.search(r'<nav class="tuju-tabs".*?</nav>', page, re.S)
+            assert tabs is not None
+            nav = tabs.group(0)
             self.assertEqual(
                 re.findall(r">(Home|Meter|Review)</a>", nav),
                 ["Home", "Meter", "Review"],
@@ -281,7 +284,9 @@ class StopMapTest(unittest.TestCase):
         self.assertIn("One network · out and home", svg)
         self.assertIn("translate(700 0)", svg)
         self.assertIn("4600", svg.split(">")[0])
-        height = int(re.search(r'viewBox="0 0 4600 (\d+)"', svg).group(1))
+        viewbox = re.search(r'viewBox="0 0 4600 (\d+)"', svg)
+        assert viewbox is not None
+        height = int(viewbox.group(1))
         self.assertLess(height, 10600)
         self.assertEqual(svg.count("4D leaves here"), 1)
 
@@ -447,6 +452,7 @@ class StopMapTest(unittest.TestCase):
         root = ET.fromstring(svg)
         hop = root.find("{http://www.w3.org/2000/svg}g[@id='nonconnecting-crossings']")
         self.assertIsNotNone(hop)
+        assert hop is not None  # narrows the type for the checker
         self.assertGreaterEqual(len(hop), 3)
         labels = {
             "".join(e.itertext()): e for e in root.iter() if e.tag.endswith("text")
@@ -457,7 +463,9 @@ class StopMapTest(unittest.TestCase):
             ("Central Park ↔ The Breeze BSD", 36),
             ("B · bridge to far-side pickup → Gojek to Flyover Raya Bogor", 34),
         ):
-            self.assertGreaterEqual(int(labels[name].get("font-size")), size)
+            font_size = labels[name].get("font-size")
+            assert font_size is not None
+            self.assertGreaterEqual(int(font_size), size)
         web = (ROOT / "index.html").read_text()
         app = (ROOT / "android/app/src/main/assets/map.html").read_text()
         flat = " ".join(

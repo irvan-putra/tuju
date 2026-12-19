@@ -6,7 +6,8 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
-sys.path.insert(0, str(pathlib.Path(__file__).parent))
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+
 from map_bridges import points
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent

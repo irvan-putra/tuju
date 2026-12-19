@@ -16,6 +16,7 @@ import heapq
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import map_geometry as G
 
 
@@ -32,7 +33,14 @@ def _cells_along(a, b, cell):
 
 
 def route(
-    start, goal, scene, cell=20, margin=10, bend_cost=40, cross_cost=250, pad=300
+    start,
+    goal,
+    scene,
+    cell: float = 20,
+    margin=10,
+    bend_cost=40,
+    cross_cost=250,
+    pad=300,
 ):
     """A* from start to goal (map units, complex or (x,y)). Returns (points, cost).
     Points are the corner coordinates of an orthogonal polyline."""
@@ -75,13 +83,13 @@ def route(
     # A* over (cell, incoming direction); cost = distance + bends + crossings.
     INF = float("inf")
     start_state = (sc, None)
-    dist = {start_state: 0.0}
+    dist: dict[tuple, float] = {start_state: 0.0}
     back = {}
 
     def h(c):
         return (abs(c[0] - gc[0]) + abs(c[1] - gc[1])) * cell
 
-    heap = [(h(sc), 0.0, start_state)]
+    heap: list[tuple[float, float, tuple]] = [(h(sc), 0.0, start_state)]
     DIRS = ((1, 0), (-1, 0), (0, 1), (0, -1))
     goal_state = None
     while heap:

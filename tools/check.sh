@@ -13,6 +13,9 @@ ruff check tools tests
 echo "== ruff (format)"
 ruff format --check tools tests
 
+echo "== pyright"
+pyright
+
 echo "== pytest under coverage"
 coverage run --source=tools -m pytest -q
 coverage report --show-missing

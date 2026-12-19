@@ -5,13 +5,14 @@ import sys
 import unittest
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
-import map_geometry as G
-import pack_columns as P
-import route_walk_links as W
-import score_route_map as SC
-
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+
+from tools import map_geometry as G  # noqa: E402
+from tools import pack_columns as P  # noqa: E402
+from tools import route_walk_links as W  # noqa: E402
+from tools import score_route_map as SC  # noqa: E402
+
 SCENE_SVG = """<svg xmlns="http://www.w3.org/2000/svg">
 <path d="M 100 0 L 100 400" fill="none" stroke="#f00"/>
 <text x="150" y="200" font-size="20">a label in the way</text>

@@ -10,6 +10,7 @@ import re
 import sys
 import textwrap
 from pathlib import Path
+from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
@@ -35,7 +36,7 @@ COL = {
     "S61": "#007d87",
 }
 
-GX = json.loads((ROOT / "data/gtfs-extract.json").read_text())
+GX: dict[str, Any] = json.loads((ROOT / "data/gtfs-extract.json").read_text())
 
 
 def _norm(n):
@@ -72,8 +73,8 @@ def merged_rows(out_stops, ret_names, limit=130):
 
     n, m = len(OUTBOUND), len(Rv)
     INF = 1e9
-    dp = [[INF] * (m + 1) for _ in range(n + 1)]
-    bk = [[None] * (m + 1) for _ in range(n + 1)]
+    dp: list[list[float]] = [[INF] * (m + 1) for _ in range(n + 1)]
+    bk: list[list[tuple | None]] = [[None] * (m + 1) for _ in range(n + 1)]
     dp[0][0] = 0
     for i in range(n + 1):
         for j in range(m + 1):
@@ -93,7 +94,9 @@ def merged_rows(out_stops, ret_names, limit=130):
     rows = []
     i, j = n, m
     while i or j:
-        pi, pj, k, *c = bk[i][j]
+        step = bk[i][j]
+        assert step is not None
+        pi, pj, k, *c = step
         rows.append(
             (
                 out_stops[pi]["name"] if k in "ob" else None,
@@ -1351,43 +1354,48 @@ assert [t["name"] for t in S["10TP"]["stops"]] == [
     "Kayu Putih Rawasari",
 ]
 c11 = "#312F92"
-GX, GST = 520, 22
+TERMINAL_X, GST = 520, 22
 gy1 = 438
 gy0 = (
     gy1 + 12 * GST
 )  # Pulo Gebang at the bottom, ride goes up to the Flyover Jatinegara row of the 10 column
 mv_open("pulo-gebang", "Terminal Pulo Gebang to Green Pramuka City")
 text(
-    GX - 30, gy1 - 86, "Terminal Pulo Gebang → Green Pramuka City", 20, cg, weight="600"
+    TERMINAL_X - 30,
+    gy1 - 86,
+    "Terminal Pulo Gebang → Green Pramuka City",
+    20,
+    cg,
+    weight="600",
 )
 text(
-    GX - 30,
+    TERMINAL_X - 30,
     gy1 - 66,
     "11 toward Kampung Melayu, 13 stops, 55 min sched.; change; 10 ↑ Tanjung Priok, 4 stops, 16 min.",
     14,
 )
 text(
-    GX - 30,
+    TERMINAL_X - 30,
     gy1 - 48,
     "BRT corridors only, one change. The feed lists 11 and 10 all day; real early hours not verified.",
     14,
 )
-line(GX, gy0, GX, gy1, c11)
+line(TERMINAL_X, gy0, TERMINAL_X, gy1, c11)
 for i, nm in enumerate(n11):
     yy = gy0 - i * GST
     big = i in (0, 12)
-    _ring2(GX, yy, c11, big)
-    text(GX + 23, yy + 6, nm, 17, weight="600" if big else "normal")
+    _ring2(TERMINAL_X, yy, c11, big)
+    text(TERMINAL_X + 23, yy + 6, nm, 17, weight="600" if big else "normal")
     if i % 4 == 1:
-        tri(GX, yy - GST / 2, c11, True)
+        tri(TERMINAL_X, yy - GST / 2, c11, True)
 add(
-    f'<path d="M {GX - 12} {gy1} L 152 {gy1} L 152 466 L 142 466" fill="none" stroke="currentColor" opacity=".55" stroke-width="3" stroke-dasharray="5 7"/>'
+    f'<path d="M {TERMINAL_X - 12} {gy1} L 152 {gy1} L 152 466 L 142 466" fill="none" stroke="currentColor" opacity=".55" stroke-width="3" stroke-dasharray="5 7"/>'
 )
 add(
     '<path d="M 148 457 L 138 466 L 148 475" fill="none" stroke="currentColor" stroke-width="3"/>'
 )
-text(GX + 215, gy1 + 2, "walk ~90 m, change to 10 ↑", 14)
-text(GX + 215, gy1 + 19, "Tanjung Priok (left column), fare unverified", 14)
+text(TERMINAL_X + 215, gy1 + 2, "walk ~90 m, change to 10 ↑", 14)
+text(TERMINAL_X + 215, gy1 + 19, "Tanjung Priok (left column), fare unverified", 14)
 mv_close()
 # ---- Cozwin Coffe & Ice Cream, Jatinegara (iC-MeetHub #35, 6 Dec 2026), merged into the outbound corridor 10 column ----
 # Busway only, no change: 10 toward PGC from Kayu Putih Rawasari, get off at Flyover Jatinegara (G00459, GTFS 26 Nov 2026,

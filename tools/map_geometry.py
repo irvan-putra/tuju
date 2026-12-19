@@ -4,7 +4,11 @@ Standard library only. Points are complex numbers (x + yj), as in map_bridges.
 """
 
 import re
+import sys
 import xml.etree.ElementTree as ET
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from map_bridges import cross, points
 

@@ -82,7 +82,7 @@ def feed_bytes(drop_stop=None):
 
     # The import tool asks for its own seven patterns by trip id, so the feed
     # has to carry those trips and their endpoints whatever route-stops.json says.
-    for route, trip, start, end, _direction in import_stops.segments:
+    for _route, _trip, start, end, _direction in import_stops.segments:
         for stop_id in (start, end):
             if stop_id in seen:
                 continue

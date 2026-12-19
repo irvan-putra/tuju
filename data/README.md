@@ -166,3 +166,35 @@ Walking distances are OSM foot routing (routing.openstreetmap.de), 16 December
 2026: 1.78 km / 24 min from Gelora Bung Karno 1 and 1.70 km / 23 min from Gelora
 Bung Karno 2, both along the GBK ring road. They have not been walked on the
 ground. No gate, paid-area or fare claim is added beyond the single 4C fare.
+
+## BINUS International JWC Campus (Senayan), 19 December 2026
+
+The AI for Indonesia Hackathon venue, Saturday 30 January 2027: Jl. Hang Lekir I
+No. 6, Senayan, Kebayoran Baru. The Luma event page (luma.com/d3ca06te) names the
+campus and runs 09:00 registration to 20:30 wrap-up in Jakarta time; its place
+point (-6.22899, 106.79676) agrees with OSM's "Binus University" way
+(-6.22889, 106.79677) within about 12 m. The other BINUS pins on the map are the
+Alam Sutera campus and its mall extension, a different site in Tangerang.
+
+The operator feed was re-downloaded the same day and is byte-identical to the
+20 November file (SHA-256 `6f0c4f91...`, already recorded here as
+`extension_feed_sha256`), so no stop sequence in `route-stops.json` changed.
+Both legs are one seat on the 4C:
+
+- **Out**: `4C-R09` toward Bundaran Senayan from Pramuka BPKP 2, off at
+  **Bundaran Senayan 1** (`B00221P`): 23 stops and 54 minutes scheduled
+  (05:34:49 to 06:28:54 on the recorded trip).
+- **Home**: **Bundaran Senayan 2** (`B00222P`) is where `4C-R10` toward JIEP
+  starts; 25 stops and 58 minutes scheduled to Pramuka BPKP 1 (05:00:10 to
+  05:57:47). A different stop from the outbound alight, not a reversed leg.
+- Summitmas (`B05544P`) is one stop earlier outbound (22 stops, 53 minutes) but
+  a longer walk, so the map alights at Bundaran Senayan 1.
+- The closest stop of all is **Kampus Senayan** (`B01810P`), about 35 m from the
+  campus, but only the 8N feeder (Kebayoran - Petamburan via Asia Afrika) serves
+  it: a second fare, and it does not connect from Pramuka.
+
+Walking distances are OSM foot routing (routing.openstreetmap.de), 19 December
+2026: 745 m / 10 min from Bundaran Senayan 1 to the campus, 522 m / 7 min from
+Bundaran Senayan 2, and 1052 m / 14 min from Summitmas. They have not been walked
+on the ground. No gate, paid-area or fare claim is added beyond the single 4C
+fare each way.

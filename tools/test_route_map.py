@@ -249,4 +249,18 @@ class StopMapTest(unittest.TestCase):
    self.assertNotIn('Notes on the map',page)
    self.assertNotIn('Read walking and return notes without zoom',page)
 
+ def test_binus_jwc_senayan_destination(self):
+  # AI for Indonesia Hackathon venue, Sat 30 Jan 2027: one seat on the 4C each way.
+  svg=(ROOT/'data/all-stops.svg').read_text()
+  self.assertEqual(svg.count('data-move="binus-jwc"'),1)
+  self.assertEqual(S['4C']['stops'][-1]['id'],'B00221P')
+  self.assertEqual(S['4C']['stops'][-1]['name'],'Bundaran Senayan 1')
+  ret=json.loads((ROOT/'data/return-stops.json').read_text())
+  r={x['key']:x for x in ret['segments']}
+  self.assertEqual(r['4C-Senayan-return']['stops'][0],'Bundaran Senayan 2')
+  flat=' '.join(''.join(e.itertext()) for e in ET.fromstring(svg).iter() if e.tag.endswith('text'))
+  for phrase in ('BINUS JWC Campus','AI for Indonesia Hackathon','Sat 30 Jan 2027 · Jl. Hang Lekir I 6, Senayan',
+                 '4C out: Bundaran Senayan 1','walk ~750 m / 10 min','4C home: Bundaran Senayan 2','walk ~520 m / 7 min'):
+   self.assertIn(phrase,flat)
+
 if __name__=='__main__':unittest.main()

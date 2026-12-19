@@ -2,8 +2,8 @@ plugins {
     id("com.android.application")
 }
 
-val appVersionName = "0.2.42"
-val appVersionCode = 53
+val appVersionName = "0.2.43"
+val appVersionCode = 54
 
 base {
     archivesName.set("tuju-v$appVersionName")

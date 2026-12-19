@@ -1,5 +1,7 @@
 plugins {
     id("com.android.application")
+    id("com.diffplug.spotless")
+    jacoco
 }
 
 val appVersionName = "0.2.43"
@@ -60,4 +62,70 @@ dependencies {
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     testImplementation("junit:junit:4.13.2")
     testImplementation("org.robolectric:robolectric:4.14.1") // test-only, not in the APK
+}
+
+// The Android half of the check list, the same rule the Python tools have: the unit tests must
+// exercise every line and every branch of the app's own code, with no exclusions and no ignore
+// list. `sh tools/check-android.sh` is what CI runs.
+jacoco {
+    toolVersion = "0.8.12"
+}
+
+spotless {
+    java {
+        target("src/**/*.java")
+        googleJavaFormat("1.22.0")
+        trimTrailingWhitespace()
+        endWithNewline()
+    }
+}
+
+tasks.withType<Test>().configureEach {
+    configure<JacocoTaskExtension> { isIncludeNoLocationClasses = true }
+}
+
+// AGP moves its compiled classes between releases, so both known homes are offered and whichever
+// the build produced is measured.
+val appClasses: (Project) -> FileCollection = { project ->
+    project.files(
+        project.fileTree("${project.layout.buildDirectory.get()}/intermediates/javac/debug/classes"),
+        project.fileTree("${project.layout.buildDirectory.get()}/tmp/kotlin-classes/debug"),
+    )
+}
+
+tasks.register<JacocoReport>("jacocoTestReport") {
+    dependsOn("testDebugUnitTest")
+    classDirectories.setFrom(appClasses(project))
+    sourceDirectories.setFrom(files("src/main/java"))
+    executionData.setFrom(
+        fileTree(layout.buildDirectory) { include("**/*.exec") },
+    )
+    reports {
+        xml.required.set(true)
+        html.required.set(true)
+        csv.required.set(true)
+    }
+}
+
+tasks.register<JacocoCoverageVerification>("jacocoTestCoverageVerification") {
+    dependsOn("testDebugUnitTest")
+    classDirectories.setFrom(appClasses(project))
+    sourceDirectories.setFrom(files("src/main/java"))
+    executionData.setFrom(
+        fileTree(layout.buildDirectory) { include("**/*.exec") },
+    )
+    violationRules {
+        rule {
+            limit {
+                counter = "LINE"
+                value = "COVEREDRATIO"
+                minimum = "1.0".toBigDecimal()
+            }
+            limit {
+                counter = "BRANCH"
+                value = "COVEREDRATIO"
+                minimum = "1.0".toBigDecimal()
+            }
+        }
+    }
 }

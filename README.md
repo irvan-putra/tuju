@@ -35,6 +35,10 @@ over both, and `pytest` under coverage with a **100% gate** on `tools/` - the ru
 line of a tool goes unexercised. The tools come from `requirements-dev.txt`; `.github/workflows/code-checks.yml`
 installs that file and runs the same script.
 
+The Android app has its own half: `sh tools/check-android.sh` runs `spotlessCheck` (google-java-format),
+the JVM unit tests under JaCoCo with the same **100% gate** on lines and branches, `lintDebug`, and the
+debug build. `.github/workflows/emulator.yml` runs that list and then the app on an emulator.
+
 License: AGPL-3.0 (see LICENSE).
 
 ---

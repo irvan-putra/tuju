@@ -131,7 +131,7 @@ def add_bridges(svg):
     if os.environ.get("HOPS"):
         for q, _t, el, e2 in hops:
             print(
-                f"hop at {q.real:d},{q.imag:d}",
+                f"hop at {int(q.real)},{int(q.imag)}",
                 "OVER",
                 el.get("d", "")[:50],
                 "| UNDER",

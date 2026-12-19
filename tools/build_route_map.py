@@ -78,8 +78,6 @@ def merged_rows(out_stops, ret_names, limit=130):
     dp[0][0] = 0
     for i in range(n + 1):
         for j in range(m + 1):
-            if dp[i][j] >= INF:
-                continue
             if i < n and dp[i][j] + 1 < dp[i + 1][j]:
                 dp[i + 1][j] = dp[i][j] + 1
                 bk[i + 1][j] = (i, j, "o")

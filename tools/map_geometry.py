@@ -125,8 +125,6 @@ def bend_count(pp, eps=3.0, min_deg=8.0):
     for k in range(1, len(sp) - 1):
         v1 = sp[k] - sp[k - 1]
         v2 = sp[k + 1] - sp[k]
-        if abs(v1) < 1e-9 or abs(v2) < 1e-9:
-            continue
         cos = (v1.real * v2.real + v1.imag * v2.imag) / (abs(v1) * abs(v2))
         cos = max(-1.0, min(1.0, cos))
         import math

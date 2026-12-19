@@ -127,7 +127,11 @@ def route(
         st = back[st]
         cells.append(st[0])
     cells.reverse()
-    # Drop collinear cells, keep corners; snap ends to the exact anchors.
+    return polyline(cells, sx, sy, gx, gy, cell), dist[goal_state]
+
+
+def polyline(cells, sx, sy, gx, gy, cell):
+    """The drawn corners for a cell walk: one elbow per turn, snapped to the anchors."""
     corners = []
     for k in range(1, len(cells) - 1):
         a, b, cc = cells[k - 1], cells[k], cells[k + 1]
@@ -176,7 +180,7 @@ def route(
             else:
                 break
         out.append(p)
-    return out, dist[goal_state]
+    return out
 
 
 def to_d(points):

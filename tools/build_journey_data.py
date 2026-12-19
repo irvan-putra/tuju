@@ -17,6 +17,7 @@ not measured.
 Only the var TUJU_SEGMENTS assignment between the journey-segments markers is
 rewritten; everything around it is AI-written (Instinct).
 """
+
 import json
 import os
 import re
@@ -39,8 +40,10 @@ def norm(name):
 
 
 def centroid(points):
-    return [round(sum(p["lat"] for p in points) / len(points), 6),
-            round(sum(p["lon"] for p in points) / len(points), 6)]
+    return [
+        round(sum(p["lat"] for p in points) / len(points), 6),
+        round(sum(p["lon"] for p in points) / len(points), 6),
+    ]
 
 
 def legs(route_segments, return_segments, extract):
@@ -65,37 +68,52 @@ def legs(route_segments, return_segments, extract):
             minutes = [tm.get(s["id"]) for s in seg["stops"]]
             if all(m is not None for m in minutes):
                 sched = [m - minutes[0] for m in minutes]
-        out.append({
-            "label": "%s toward %s" % (seg["route"], seg["direction"]),
-            "stops": [s["name"] for s in seg["stops"]],
-            "coords": None if None in coords else coords,
-            "sched": sched,
-        })
+        out.append(
+            {
+                "label": "{} toward {}".format(seg["route"], seg["direction"]),
+                "stops": [s["name"] for s in seg["stops"]],
+                "coords": None if None in coords else coords,
+                "sched": sched,
+            }
+        )
 
     for seg in return_segments:
         coords = [coords_by_name(n) for n in seg["stops"]]
-        out.append({
-            "label": "%s return: %s - %s" % (seg["route"], seg["stops"][0], seg["stops"][-1]),
-            "stops": list(seg["stops"]),
-            "coords": None if None in coords else coords,
-            "sched": None,
-        })
+        out.append(
+            {
+                "label": "{} return: {} - {}".format(
+                    seg["route"], seg["stops"][0], seg["stops"][-1]
+                ),
+                "stops": list(seg["stops"]),
+                "coords": None if None in coords else coords,
+                "sched": None,
+            }
+        )
     return out
 
 
 def block(all_legs):
     lines = ["var TUJU_SEGMENTS = ["]
     for i, leg in enumerate(all_legs):
-        lines.append("  %s%s" % (json.dumps(leg, ensure_ascii=False),
-                                 "," if i + 1 < len(all_legs) else ""))
+        lines.append(
+            "  {}{}".format(
+                json.dumps(leg, ensure_ascii=False),
+                "," if i + 1 < len(all_legs) else "",
+            )
+        )
     lines.append("];")
     return "\n".join(lines)
 
 
 def splice(text, new_block):
     pattern = re.compile(
-        r"(/\*\s*" + BEGIN + r".*?\*/\s*)var TUJU_SEGMENTS = .*?;(\s*/\*\s*" + END + r"\s*\*/)",
-        re.S)
+        r"(/\*\s*"
+        + BEGIN
+        + r".*?\*/\s*)var TUJU_SEGMENTS = .*?;(\s*/\*\s*"
+        + END
+        + r"\s*\*/)",
+        re.S,
+    )
     if not pattern.search(text):
         sys.exit("journey-segments markers not found in meter/index.html")
     return pattern.sub(lambda m: m.group(1) + new_block + m.group(2), text)
@@ -107,10 +125,12 @@ def load(name):
 
 
 def main():
-    all_legs = legs(load("route-stops.json")["segments"],
-                    load("return-stops.json")["segments"],
-                    load("gtfs-extract.json"))
-    unmeasured = [l["label"] for l in all_legs if not l["coords"]]
+    all_legs = legs(
+        load("route-stops.json")["segments"],
+        load("return-stops.json")["segments"],
+        load("gtfs-extract.json"),
+    )
+    unmeasured = [leg["label"] for leg in all_legs if not leg["coords"]]
     if unmeasured:
         print("legs without coordinates:", unmeasured)
     with open(INDEX, encoding="utf-8") as f:

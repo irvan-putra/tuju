@@ -16,6 +16,7 @@ other, so their centroid is used. "Department of Agriculture Busway Shelter"
 is the rider-confirmed same station as Simpang Ragunan Ar-Raudhah (see
 data/all-stops.svg) and is aliased to it.
 """
+
 import csv
 import hashlib
 import io
@@ -59,7 +60,9 @@ def main():
         returning = json.load(f)["segments"]
 
     wanted_ids = {s["id"] for seg in outbound for s in seg["stops"]}
-    wanted_names = {norm(NAME_ALIASES.get(n, n)) for seg in returning for n in seg["stops"]}
+    wanted_names = {
+        norm(NAME_ALIASES.get(n, n)) for seg in returning for n in seg["stops"]
+    }
     wanted_names |= {norm(s["name"]) for seg in outbound for s in seg["stops"]}
     wanted_trips = {seg["trip"] for seg in outbound if seg.get("trip")}
 
@@ -105,8 +108,11 @@ def main():
         f.write("\n")
     missing_ids = wanted_ids - set(stops)
     missing_names = wanted_names - set(by_name)
-    print("wrote", os.path.relpath(OUT, ROOT),
-          "(%d stops, %d names, %d trips)" % (len(stops), len(by_name), len(trips)))
+    print(
+        "wrote",
+        os.path.relpath(OUT, ROOT),
+        f"({len(stops)} stops, {len(by_name)} names, {len(trips)} trips)",
+    )
     if missing_ids or missing_names:
         print("MISSING ids:", sorted(missing_ids))
         print("MISSING names:", sorted(missing_names))

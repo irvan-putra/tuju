@@ -38,7 +38,7 @@ jobs:
           java-version: "17"
       - uses: gradle/actions/setup-gradle@v4
       - name: Map asset and journey meter are in sync with index.html
-        run: python3 ../tools/test_route_map.py && python3 ../tools/test_journey_meter.py && python3 ../tools/build_journey_data.py --check && python3 tools/build_map_asset.py --check
+        run: python3 ../tests/test_route_map.py && python3 ../tests/test_journey_meter.py && python3 ../tools/build_journey_data.py --check && python3 tools/build_map_asset.py --check
       - run: chmod +x ./gradlew
       - name: Read version
         id: v

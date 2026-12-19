@@ -187,13 +187,23 @@ def to_d(points):
 
 
 if __name__ == "__main__":
-    args = [a for a in sys.argv[1:] if not a.startswith("-")]
+    # The flags take a value, so they are consumed with it; anything left is a coordinate.
+    args = []
     cell = 20
-    if "--cell" in sys.argv:
-        cell = float(sys.argv[sys.argv.index("--cell") + 1])
     svg = "data/all-stops.svg"
-    if "--svg" in sys.argv:
-        svg = sys.argv[sys.argv.index("--svg") + 1]
+    rest = sys.argv[1:]
+    index = 0
+    while index < len(rest):
+        if rest[index] == "--cell":
+            cell = float(rest[index + 1])
+            index += 2
+            continue
+        if rest[index] == "--svg":
+            svg = rest[index + 1]
+            index += 2
+            continue
+        args.append(rest[index])
+        index += 1
     if len(args) != 4:
         sys.exit("usage: route_walk_links.py X1 Y1 X2 Y2 [--cell N] [--svg PATH]")
     x1, y1, x2, y2 = map(float, args)

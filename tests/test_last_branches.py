@@ -8,7 +8,6 @@ branch is exercised rather than assumed.
 
 import json
 import runpy
-import shutil
 import sys
 from pathlib import Path
 
@@ -103,27 +102,16 @@ def test_the_return_chain_helper_walks_a_return_route():
     assert len(namespace["A"]) > before
 
 
-def test_a_build_without_the_scorer_still_writes_the_map(monkeypatch, tmp_path, capsys):
-    for name in [
-        "tools/build_route_map.py",
-        "tools/map_bridges.py",
-        "data",
-        "index.html",
-    ]:
-        source = ROOT / name
-        target = tmp_path / name
-        target.parent.mkdir(parents=True, exist_ok=True)
-        if source.is_dir():
-            shutil.copytree(source, target)
-        else:
-            shutil.copy2(source, target)
+def test_a_build_without_the_scorer_still_writes_the_map(monkeypatch, capsys):
+    """Run the real build, not a copy, so the fallback is measured where it lives."""
 
     def refuse(_svg):
         raise RuntimeError("no scorer here")
 
     monkeypatch.setitem(sys.modules, "score_route_map", score_route_map)
     monkeypatch.setattr(score_route_map, "score", refuse)
-    runpy.run_path(str(tmp_path / "tools/build_route_map.py"), run_name="__main__")
+    with Snapshot("index.html", "data/all-stops.svg"):
+        runpy.run_path(str(ROOT / "tools/build_route_map.py"), run_name="__main__")
     out = capsys.readouterr().out
     assert "generated map" in out
     assert "layout score unavailable" in out

@@ -10,9 +10,8 @@ ride timer with stop-to-stop estimate, optional GPS distance) and Review (walk-r
   permission. Location is asked only if you switch the meter's GPS distance
   on, and is used only while the screen is open. Signed with the tuju key;
   every release pins the expected signing certificate in `release.yml`.
-- **Map data:** `data/` plus the generators and consistency tests in
-  `tools/` (`build_map_asset.py`, `build_journey_data.py`, `test_route_map.py`,
-  `test_journey_meter.py`). Stop lists come from
+- **Map data:** `data/` plus the generators in `tools/` (`build_route_map.py`,
+  `build_journey_data.py`) and their tests in `tests/`. Stop lists come from
   the TransJakarta operator GTFS; the 4D branch list is from jaGOdetabek
   and halte.id. Route patterns and temporary stops can change - this is an
   overview map, not live arrival information.
@@ -27,6 +26,14 @@ The roadmap is the [Roadmap](#roadmap): one line per item, each pointing at its 
 Ideas, not built yet.
 
 - **Journey pill (idea).** While the journey meter runs on Android 16, show a Live Update (promoted ongoing notification): elapsed time against the stop-to-stop estimate as the status-bar chip, with an Arrived/Stop action. The pill lives only for a real, user-started journey (meter on) and ends when the journey does; below Android 16 it degrades to a normal ongoing notification. GPS stays opt-in and screen-on-only as it is today. Background: [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/). Nothing built. Tracked as issue #3.
+
+## Checks
+
+`sh tools/check.sh` runs everything the repository checks, in one place, so the local command and
+CI cannot drift apart: `ruff check` and `ruff format --check` over `tools/` and `tests/`, `pyright`
+over both, and `pytest` under coverage with a **100% gate** on `tools/` - the run fails if a single
+line of a tool goes unexercised. The tools come from `requirements-dev.txt`; `.github/workflows/code-checks.yml`
+installs that file and runs the same script.
 
 License: AGPL-3.0 (see LICENSE).
 

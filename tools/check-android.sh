@@ -9,8 +9,12 @@ set -eu
 
 cd "$(dirname "$0")/../android"
 
+# The report first, so the numbers are on screen even when the gate below is the thing that fails.
 ./gradlew --no-daemon \
     spotlessCheck \
-    :app:jacocoTestCoverageVerification \
+    :app:jacocoTestReport \
     :app:lintDebug \
     :app:assembleDebug
+python3 ../tools/coverage-summary.py \
+    app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.csv
+./gradlew --no-daemon :app:jacocoTestCoverageVerification

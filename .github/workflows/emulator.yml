@@ -28,7 +28,12 @@ jobs:
         run: python3 ../tests/test_route_map.py && python3 ../tests/test_journey_meter.py && python3 ../tools/build_journey_data.py --check && python3 tools/build_map_asset.py --check
       # The same list tools/check-android.sh runs locally: format, the unit tests under the 100%
       # coverage gate, Android Lint, then the debug APK and its instrumented test APK.
-      - run: chmod +x ./gradlew && ./gradlew --no-daemon spotlessCheck :app:jacocoTestCoverageVerification :app:lintDebug assembleDebug assembleDebugAndroidTest
+      # The report first, so the per-class numbers are in the log even when the gate is what fails.
+      - run: |
+          chmod +x ./gradlew
+          ./gradlew --no-daemon spotlessCheck :app:jacocoTestReport :app:lintDebug assembleDebug assembleDebugAndroidTest
+          python3 tools/coverage-summary.py app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.csv
+          ./gradlew --no-daemon :app:jacocoTestCoverageVerification
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules

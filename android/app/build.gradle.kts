@@ -102,8 +102,12 @@ tasks.register<JacocoReport>("jacocoTestReport") {
     dependsOn("testDebugUnitTest")
     classDirectories.setFrom(appClasses(project))
     sourceDirectories.setFrom(files("src/main/java"))
+    // The exact file, not the build directory: pointing a task at all of `build/` makes Gradle
+    // refuse the configuration because other tasks in the same run write there too.
     executionData.setFrom(
-        fileTree(layout.buildDirectory) { include("**/*.exec") },
+        layout.buildDirectory.file(
+            "outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec",
+        ),
     )
     reports {
         xml.required.set(true)
@@ -116,8 +120,12 @@ tasks.register<JacocoCoverageVerification>("jacocoTestCoverageVerification") {
     dependsOn("testDebugUnitTest")
     classDirectories.setFrom(appClasses(project))
     sourceDirectories.setFrom(files("src/main/java"))
+    // The exact file, not the build directory: pointing a task at all of `build/` makes Gradle
+    // refuse the configuration because other tasks in the same run write there too.
     executionData.setFrom(
-        fileTree(layout.buildDirectory) { include("**/*.exec") },
+        layout.buildDirectory.file(
+            "outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec",
+        ),
     )
     violationRules {
         rule {

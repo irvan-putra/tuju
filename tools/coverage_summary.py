@@ -50,7 +50,9 @@ def main(argv):
         print("no classes measured: the report has no rows")
         return 1
     print(f"lines    {covered}/{total_lines} = {percent(covered, total_lines):.2f}%")
-    print(f"branches {branches}/{total_branches} = {percent(branches, total_branches):.2f}%")
+    print(
+        f"branches {branches}/{total_branches} = {percent(branches, total_branches):.2f}%"
+    )
     return 0
 
 

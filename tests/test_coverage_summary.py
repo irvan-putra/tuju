@@ -104,7 +104,9 @@ def test_the_script_runs_from_the_command_line(tmp_path):
     stopped = None
     try:
         with redirect_stdout(io.StringIO()):
-            runpy.run_path(str(ROOT / "tools" / "coverage_summary.py"), run_name="__main__")
+            runpy.run_path(
+                str(ROOT / "tools" / "coverage_summary.py"), run_name="__main__"
+            )
     except SystemExit as exit_request:
         stopped = exit_request
     finally:

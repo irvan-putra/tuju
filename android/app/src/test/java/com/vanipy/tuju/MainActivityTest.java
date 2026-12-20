@@ -174,6 +174,30 @@ public class MainActivityTest {
   }
 
   @Test
+  public void aResultWithNothingWaitingIsIgnored() {
+    grantLocation(false, false);
+    MainActivity activity = build();
+
+    // The system can deliver a result after the prompt was already answered; there is no callback
+    // left to hold, and the screen must simply carry on.
+    activity.onRequestPermissionsResult(
+        1,
+        new String[] {Manifest.permission.ACCESS_FINE_LOCATION},
+        new int[] {PackageManager.PERMISSION_GRANTED});
+
+    assertFalse(activity.isFinishing());
+  }
+
+  @Test
+  public void backBeforeThePageExistsClosesTheScreen() {
+    MainActivity activity = Robolectric.buildActivity(MainActivity.class).get();
+
+    activity.onBackPressed();
+
+    assertTrue(activity.isFinishing());
+  }
+
+  @Test
   public void backGoesBackInsideThePageWhenItCan() {
     MainActivity activity = build();
     WebView web = webOf(activity);

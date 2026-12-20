@@ -32,7 +32,7 @@ jobs:
       - run: |
           chmod +x ./gradlew
           ./gradlew --no-daemon spotlessCheck :app:jacocoTestReport :app:lintDebug assembleDebug assembleDebugAndroidTest
-          python3 ../tools/coverage-summary.py app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.csv
+          python3 ../tools/coverage_summary.py app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.csv
           ./gradlew --no-daemon :app:jacocoTestCoverageVerification
       - name: Enable KVM
         run: |

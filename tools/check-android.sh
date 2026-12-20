@@ -15,6 +15,6 @@ cd "$(dirname "$0")/../android"
     :app:jacocoTestReport \
     :app:lintDebug \
     :app:assembleDebug
-python3 ../tools/coverage-summary.py \
+python3 ../tools/coverage_summary.py \
     app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.csv
 ./gradlew --no-daemon :app:jacocoTestCoverageVerification

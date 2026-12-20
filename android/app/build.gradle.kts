@@ -81,7 +81,12 @@ spotless {
 }
 
 tasks.withType<Test>().configureEach {
-    configure<JacocoTaskExtension> { isIncludeNoLocationClasses = true }
+    configure<JacocoTaskExtension> {
+        // Robolectric needs the no-location classes measured, and the JDK's own generated
+        // accessors must stay out of the agent or the test worker dies deserialising its config.
+        isIncludeNoLocationClasses = true
+        excludes = listOf("jdk.internal.*")
+    }
 }
 
 // AGP moves its compiled classes between releases, so both known homes are offered and whichever

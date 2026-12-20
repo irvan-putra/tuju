@@ -20,6 +20,12 @@ Also bundles the walk-review checklist (../../review/index.html) as
 assets/review/index.html, the app's second screen: the map's review link is
 rewritten to the bundled file. The review page must stay fully offline.
 
+The website's pages share ../../tuju.css, so the bundled meter and review
+pages carry that link: the sheet is copied to assets/tuju.css beside them and
+--check fails when the copy is stale. The map page is built here rather than
+copied, so it takes the tab bar's three rules from the sheet instead of a
+second copy of them.
+
 Usage:
     tools/build_map_asset.py           write app/src/main/assets/map.html and assets/review/index.html
     tools/build_map_asset.py --check   fail if either committed asset is stale
@@ -35,6 +41,12 @@ REVIEW_SRC = os.path.join(ROOT, "..", "review", "index.html")
 REVIEW_OUT = os.path.join(ROOT, "app", "src", "main", "assets", "review", "index.html")
 METER_SRC = os.path.join(ROOT, "..", "meter", "index.html")
 METER_OUT = os.path.join(ROOT, "app", "src", "main", "assets", "meter", "index.html")
+SHEET_SRC = os.path.join(ROOT, "..", "tuju.css")
+SHEET_OUT = os.path.join(ROOT, "app", "src", "main", "assets", "tuju.css")
+RULE = re.compile(r"(?m)^([^{}\n]+\{[^{}]*\})[ \t]*$")
+# The blocks this builder lifts out of the site pages travel with their markup, so the app needs
+# their rules. They come from the one sheet by selector: the sheet's shell never reaches this page.
+APP_SELECTORS = (".tuju-tabs", "#tuju-editor", ".mv-hit")
 
 PAGE = """<!DOCTYPE html>
 <html lang="en">
@@ -52,6 +64,7 @@ PAGE = """<!DOCTYPE html>
   .card h3 {{ margin: .25rem 0 .4rem; font-size: 1rem; }}
   .card p {{ margin: .45rem 0; font-size: .9rem; }}
   .card .tag {{ font-size: .68rem; border: 1px solid #8886; border-radius: 999px; padding: .02rem .5rem; vertical-align: .1em; }}
+{app_css}
 </style>
 </head>
 <body>
@@ -134,6 +147,21 @@ def app_tabs(page, prefix):
     return page.replace(m.group(0), t)
 
 
+def app_css():
+    """The rules for the blocks lifted out of the site pages, from the one sheet they share."""
+    rules = [
+        r for r in RULE.findall(sheet()) if r.startswith(APP_SELECTORS)
+    ]
+    if len(rules) != 13:
+        sys.exit("tuju.css must carry 13 rules for the app's blocks, found %d" % len(rules))
+    return "\n".join(rules)
+
+
+def sheet():
+    with open(os.path.normpath(SHEET_SRC), encoding="utf-8") as f:
+        return f.read()
+
+
 def render_sub(path, name):
     with open(os.path.normpath(path), encoding="utf-8") as f:
         page = f.read()
@@ -158,6 +186,7 @@ def render():
     # In the app the review page is a bundled asset file, not a directory.
     intro = intro.replace('href="review/"', 'href="review/index.html"')
     return app_tabs(PAGE.format(tabs=re.search(r'<!-- tuju-tabs:begin -->.*?<!-- tuju-tabs:end -->', page, re.S).group(0),
+                       app_css=app_css(),
                        intro='',
                        svg=svg,
                        closing='<p class="note">%s</p>' % closing,
@@ -170,7 +199,15 @@ def main():
     page = render()
     review = render_review()
     meter = render_meter()
+    shared = sheet()
     if "--check" in sys.argv:
+        try:
+            with open(SHEET_OUT, encoding="utf-8") as f:
+                current_sheet = f.read()
+        except OSError:
+            current_sheet = None
+        if current_sheet != shared:
+            sys.exit("assets/tuju.css is stale; run tools/build_map_asset.py")
         try:
             with open(OUT, encoding="utf-8") as f:
                 current = f.read()
@@ -206,6 +243,9 @@ def main():
     with open(METER_OUT, "w", encoding="utf-8") as f:
         f.write(meter)
     print("wrote", os.path.relpath(METER_OUT, ROOT), "(%d bytes)" % len(meter))
+    with open(SHEET_OUT, "w", encoding="utf-8") as f:
+        f.write(shared)
+    print("wrote", os.path.relpath(SHEET_OUT, ROOT), "(%d bytes)" % len(shared))
 
 
 if __name__ == "__main__":

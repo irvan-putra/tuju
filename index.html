@@ -4,36 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>tuju - busway routes from the Green Pramuka area</title>
+<link rel="stylesheet" href="tuju.css">
 <style>
-  :root { color-scheme: light dark; }
-  * { box-sizing: border-box; }
   body { font-family: system-ui, -apple-system, sans-serif; margin: 0 auto; max-width: 44rem; padding: 0 1rem 4rem; line-height: 1.55; }
-  h1 { font-size: 1.6rem; margin-bottom: .2rem; }
   h2 { font-size: 1.15rem; margin-top: 2rem; border-bottom: 1px solid #8884; padding-bottom: .25rem; }
-  .sub { opacity: .75; margin-top: 0; }
-  .card { border: 1px solid #8884; border-radius: .75rem; padding: 1rem 1.1rem; margin: 1rem 0; }
-  .card h3 { margin: 0 0 .4rem; font-size: 1.02rem; }
   .tag { display: inline-block; font-size: .72rem; border: 1px solid #8886; border-radius: 999px; padding: .05rem .55rem; margin-right: .3rem; }
   .fare { font-variant-numeric: tabular-nums; }
   ol.legs { padding-left: 1.3rem; }
   ol.legs li { margin: .35rem 0; }
   svg { width: 100%; height: auto; display: block; margin: 1rem 0; }
-  .note { font-size: .85rem; opacity: .8; }
-  footer { margin-top: 3rem; font-size: .8rem; opacity: .7; }
-  a { color: #4a7ddb; }
-
-
 
 </style>
 <style>.android-release{display:block;position:relative;z-index:7;margin:12px 0;padding:10px 12px;border:1px solid #8886;border-radius:8px;font:14px/1.45 system-ui,sans-serif;background:Canvas;color:CanvasText;overflow-wrap:anywhere}.android-release a{color:LinkText}.android-release small{display:block;margin-top:4px;font-size:12px}</style>
 </head>
 <body>
 <!-- tuju-tabs:begin -->
-<style>
-.tuju-tabs{display:flex;gap:.4rem;position:sticky;top:0;z-index:40;background:Canvas;padding:.45rem .6rem;margin:0 0 .6rem;border-bottom:1px solid #8884}
-.tuju-tabs a{flex:1;text-align:center;padding:.5rem .3rem;border:1px solid #8886;border-radius:999px;color:CanvasText;text-decoration:none;font:600 .95rem system-ui,sans-serif}
-.tuju-tabs a[aria-current="page"]{background:#4a7ddb;border-color:#4a7ddb;color:#fff}
-</style>
 <nav class="tuju-tabs" aria-label="Tuju pages"><a href="./" aria-current="page">Home</a><a href="meter/">Meter</a><a href="review/">Review</a></nav>
 <!-- tuju-tabs:end -->
 <h1 style="position:absolute;left:-9999px">tuju</h1>
@@ -1467,18 +1452,6 @@
 
 
 <!-- layout-editor:begin - android/tools/build_map_asset.py copies this whole block into the app -->
-<style>
-#tuju-editor{position:fixed;left:0;right:0;bottom:0;z-index:40;font:14px/1.4 system-ui,sans-serif;pointer-events:none}
-#tuju-editor .bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px;background:Canvas;border-top:1px solid #8885;pointer-events:auto}
-#tuju-editor .bar[hidden]{display:none}
-#tuju-editor button{font:inherit;padding:6px 12px;border:1px solid #8886;border-radius:999px;background:Canvas;color:CanvasText}
-#tuju-editor button.on{background:#4a7ddb;color:#fff;border-color:#4a7ddb}
-#tuju-editor .panel{display:none;max-width:44rem;margin:8px auto 0;padding:10px;background:Canvas;border:1px solid #8885;border-radius:8px;pointer-events:auto}
-#tuju-editor .panel.open{display:block}
-#tuju-editor pre{white-space:pre-wrap;max-height:9rem;overflow:auto;margin:6px 0}
-.mv-hit{fill:transparent;stroke:#4a7ddb;stroke-width:4;stroke-dasharray:10 8;opacity:.55}
-.mv-hit.dragging{opacity:1;fill:rgba(74,125,219,.1)}
-</style>
 <div id="tuju-editor" data-version="0.3.0">
  <div class="panel" id="tuju-ed-panel">
   <div>Copy this and send it with your feedback:</div>

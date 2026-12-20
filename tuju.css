@@ -1,0 +1,31 @@
+/* tuju - the rules the site's pages share.
+
+Linked by every page that had its own copy. A page keeps its own rules for
+what only it uses, and for any rule it had drifted from the common one (body
+and h2 differ on the review and layout pages, so they stay page-local). The
+app's bundled copies under android/app/src/main/assets are made from these
+pages and carry the same link; build_map_asset.py copies this file beside
+them so the app still needs no network.
+*/
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+h1 { font-size: 1.6rem; margin-bottom: .2rem; }
+.sub { opacity: .75; margin-top: 0; }
+.card { border: 1px solid #8884; border-radius: .75rem; padding: 1rem 1.1rem; margin: 1rem 0; }
+.card h3 { margin: 0 0 .4rem; font-size: 1.02rem; }
+.note { font-size: .85rem; opacity: .8; }
+footer { margin-top: 3rem; font-size: .8rem; opacity: .7; }
+a { color: #4a7ddb; }
+.tuju-tabs { display:flex;gap:.4rem;position:sticky;top:0;z-index:40;background:Canvas;padding:.45rem .6rem;margin:0 0 .6rem;border-bottom:1px solid #8884 }
+.tuju-tabs a { flex:1;text-align:center;padding:.5rem .3rem;border:1px solid #8886;border-radius:999px;color:CanvasText;text-decoration:none;font:600 .95rem system-ui,sans-serif }
+.tuju-tabs a[aria-current="page"] { background:#4a7ddb;border-color:#4a7ddb;color:#fff }
+#tuju-editor { position:fixed;left:0;right:0;bottom:0;z-index:40;font:14px/1.4 system-ui,sans-serif;pointer-events:none }
+#tuju-editor .bar { display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px;background:Canvas;border-top:1px solid #8885;pointer-events:auto }
+#tuju-editor .bar[hidden] { display:none }
+#tuju-editor button { font:inherit;padding:6px 12px;border:1px solid #8886;border-radius:999px;background:Canvas;color:CanvasText }
+#tuju-editor button.on { background:#4a7ddb;color:#fff;border-color:#4a7ddb }
+#tuju-editor .panel { display:none;max-width:44rem;margin:8px auto 0;padding:10px;background:Canvas;border:1px solid #8885;border-radius:8px;pointer-events:auto }
+#tuju-editor .panel.open { display:block }
+#tuju-editor pre { white-space:pre-wrap;max-height:9rem;overflow:auto;margin:6px 0 }
+.mv-hit { fill:transparent;stroke:#4a7ddb;stroke-width:4;stroke-dasharray:10 8;opacity:.55 }
+.mv-hit.dragging { opacity:1;fill:rgba(74,125,219,.1) }

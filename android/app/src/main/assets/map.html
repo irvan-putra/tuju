@@ -14,15 +14,23 @@
   .card h3 { margin: .25rem 0 .4rem; font-size: 1rem; }
   .card p { margin: .45rem 0; font-size: .9rem; }
   .card .tag { font-size: .68rem; border: 1px solid #8886; border-radius: 999px; padding: .02rem .5rem; vertical-align: .1em; }
+.tuju-tabs { display:flex;gap:.4rem;position:sticky;top:0;z-index:40;background:Canvas;padding:.45rem .6rem;margin:0 0 .6rem;border-bottom:1px solid #8884 }
+.tuju-tabs a { flex:1;text-align:center;padding:.5rem .3rem;border:1px solid #8886;border-radius:999px;color:CanvasText;text-decoration:none;font:600 .95rem system-ui,sans-serif }
+.tuju-tabs a[aria-current="page"] { background:#4a7ddb;border-color:#4a7ddb;color:#fff }
+#tuju-editor { position:fixed;left:0;right:0;bottom:0;z-index:40;font:14px/1.4 system-ui,sans-serif;pointer-events:none }
+#tuju-editor .bar { display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px;background:Canvas;border-top:1px solid #8885;pointer-events:auto }
+#tuju-editor .bar[hidden] { display:none }
+#tuju-editor button { font:inherit;padding:6px 12px;border:1px solid #8886;border-radius:999px;background:Canvas;color:CanvasText }
+#tuju-editor button.on { background:#4a7ddb;color:#fff;border-color:#4a7ddb }
+#tuju-editor .panel { display:none;max-width:44rem;margin:8px auto 0;padding:10px;background:Canvas;border:1px solid #8885;border-radius:8px;pointer-events:auto }
+#tuju-editor .panel.open { display:block }
+#tuju-editor pre { white-space:pre-wrap;max-height:9rem;overflow:auto;margin:6px 0 }
+.mv-hit { fill:transparent;stroke:#4a7ddb;stroke-width:4;stroke-dasharray:10 8;opacity:.55 }
+.mv-hit.dragging { opacity:1;fill:rgba(74,125,219,.1) }
 </style>
 </head>
 <body>
 <!-- tuju-tabs:begin -->
-<style>
-.tuju-tabs{display:flex;gap:.4rem;position:sticky;top:0;z-index:40;background:Canvas;padding:.45rem .6rem;margin:0 0 .6rem;border-bottom:1px solid #8884}
-.tuju-tabs a{flex:1;text-align:center;padding:.5rem .3rem;border:1px solid #8886;border-radius:999px;color:CanvasText;text-decoration:none;font:600 .95rem system-ui,sans-serif}
-.tuju-tabs a[aria-current="page"]{background:#4a7ddb;border-color:#4a7ddb;color:#fff}
-</style>
 <nav class="tuju-tabs" aria-label="Tuju pages"><a href="map.html" aria-current="page">Home</a><a href="meter/index.html">Meter</a><a href="review/index.html">Review</a></nav>
 <!-- tuju-tabs:end -->
 
@@ -1450,18 +1458,6 @@
 </svg>
 <p class="note"></p>
 
-<style>
-#tuju-editor{position:fixed;left:0;right:0;bottom:0;z-index:40;font:14px/1.4 system-ui,sans-serif;pointer-events:none}
-#tuju-editor .bar{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;padding:8px;background:Canvas;border-top:1px solid #8885;pointer-events:auto}
-#tuju-editor .bar[hidden]{display:none}
-#tuju-editor button{font:inherit;padding:6px 12px;border:1px solid #8886;border-radius:999px;background:Canvas;color:CanvasText}
-#tuju-editor button.on{background:#4a7ddb;color:#fff;border-color:#4a7ddb}
-#tuju-editor .panel{display:none;max-width:44rem;margin:8px auto 0;padding:10px;background:Canvas;border:1px solid #8885;border-radius:8px;pointer-events:auto}
-#tuju-editor .panel.open{display:block}
-#tuju-editor pre{white-space:pre-wrap;max-height:9rem;overflow:auto;margin:6px 0}
-.mv-hit{fill:transparent;stroke:#4a7ddb;stroke-width:4;stroke-dasharray:10 8;opacity:.55}
-.mv-hit.dragging{opacity:1;fill:rgba(74,125,219,.1)}
-</style>
 <div id="tuju-editor" data-version="0.3.0">
  <div class="panel" id="tuju-ed-panel">
   <div>Copy this and send it with your feedback:</div>

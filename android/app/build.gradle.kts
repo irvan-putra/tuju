@@ -73,7 +73,7 @@ dependencies {
 // exercise every line and every branch of the app's own code, with no exclusions and no ignore
 // list. `sh tools/check-android.sh` is what CI runs.
 jacoco {
-    toolVersion = "0.8.12"
+    toolVersion = "0.8.16"
 }
 
 spotless {

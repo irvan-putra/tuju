@@ -198,3 +198,40 @@ Walking distances are OSM foot routing (routing.openstreetmap.de), 19 December
 Bundaran Senayan 2, and 1052 m / 14 min from Summitmas. They have not been walked
 on the ground. No gate, paid-area or fare claim is added beyond the single 4C
 fare each way.
+
+## Mega Kuningan, 26 December 2026
+
+The Kuningan Timur office district in Setiabudi, asked for as a destination. The
+operator feed was re-downloaded the same day and is byte-identical to the 20
+November file (SHA-256 `6f0c4f91...`), so no other stop sequence changed. That
+download also replaced the 4D segment, which had been built from jaGOdetabek and
+halte.id on 18 November when the feed was unreachable: trip `4D-L08` (Pulo Gadung -
+Kuningan) carries the whole pattern and is now the source. The selected leg runs
+Simpang Pramuka 2 to Patra Kuningan, and its last three stops carry the feed's own
+IDs (`G00286` Rasuna Said, `G00282` Kuningan, `G00280` Patra Kuningan) instead of
+corridor 6's northbound platforms. `transjakarta.co.id/rute` lists the corridor as
+"4D PULO GADUNG - KUNINGAN" under BRT, so its current terminus is Kuningan, not
+Rasuna Said.
+
+Both legs are one seat on the 4D, no transfer:
+
+- **Out**: `4D-L08` from Simpang Pramuka 2, off at **Kuningan** (`G00282`): 14 stops
+  and 57 minutes scheduled (05:22:52 to 06:20:43 on the recorded trip).
+- **Home**: the return run starts at **Patra Kuningan** (`G00278`), the turnaround
+  after the terminus; 13 stops and 59 minutes scheduled back to Simpang Pramuka 1.
+  That is where the bus begins its run back, not the outbound leg reversed.
+- The feed gives a 900 s headway, 05:00-22:00, and one fare.
+
+Walking distances are OSM foot routing (routing.openstreetmap.de), 26 December 2026,
+to the district's ring road by the JW Marriott (OSM's "Mega Kuningan" commercial
+area, Jl. Mega Kuningan Timur I): 1.20 km / 16 min from Kuningan and 1.20 km / 16 min
+from Patra Kuningan. They have not been walked on the ground.
+
+The closest stops of all are on Jl. Prof. Dr. Satrio, 350-580 m from the district:
+**Mega Kuningan** (`B02396P`), Pos Polisi Satrio, Ambassador and Lotte Mall Kuningan 1,
+served only by the integration routes 5F, 6D and 6K plus the JAK.48A mikrotrans, which
+means a change and a fresh tap. Corridor 9's **Denpasar Arah Timur** (`G00427`) is
+702 m / 9 min on foot but needs the change at Cawang Sentral. Corridor 6's Kuningan
+stop is the same station area as the 4D's, so 4 then 6 with a change at Galunggung
+reaches the same alight; the map keeps the one-seat 4D because paid-area continuity
+at Galunggung is still unverified.

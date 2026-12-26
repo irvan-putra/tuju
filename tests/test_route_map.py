@@ -487,6 +487,37 @@ class StopMapTest(unittest.TestCase):
             self.assertNotIn("Notes on the map", page)
             self.assertNotIn("Read walking and return notes without zoom", page)
 
+    def test_mega_kuningan_destination(self):
+        # Asked for 26 Dec 2026: the district as a destination, one seat on the 4D.
+        svg = (ROOT / "data/all-stops.svg").read_text()
+        self.assertEqual(svg.count('data-move="mega-kuningan"'), 1)
+        # The 4D stop list is the operator feed's (trip 4D-L08), not the older
+        # aggregator order that stopped at Rasuna Said.
+        self.assertEqual(S["4D"]["trip"], "4D-L08")
+        self.assertEqual(
+            [s["name"] for s in S["4D"]["stops"]][-3:],
+            ["Rasuna Said", "Kuningan", "Patra Kuningan"],
+        )
+        self.assertEqual(
+            [s["id"] for s in S["4D"]["stops"]][-3:],
+            ["G00286", "G00282", "G00280"],
+        )
+        flat = " ".join(
+            "".join(e.itertext())
+            for e in ET.fromstring(svg).iter()
+            if e.tag.endswith("text")
+        )
+        for phrase in (
+            "Mega Kuningan",
+            "4D out: Kuningan · walk ~1.2 km / 16 min",
+            "4D home: Patra Kuningan (terminus)",
+            "walk ~1.2 km / 16 min · one fare",
+        ):
+            self.assertIn(phrase, flat)
+        # Every stop of the corrected 4D leg is drawn somewhere on the map.
+        for st in S["4D"]["stops"]:
+            self.assertIn(st["name"], flat)
+
     def test_binus_jwc_senayan_destination(self):
         # AI for Indonesia Hackathon venue, Sat 30 Jan 2027: one seat on the 4C each way.
         svg = (ROOT / "data/all-stops.svg").read_text()

@@ -66,18 +66,7 @@ jobs:
         working-directory: ${{ github.workspace }}
         run: |
           test -f android/app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml || { echo "no jacoco report found, so nothing was recorded"; exit 1; }
-          python3 tools/coverage_point.py --jacoco android/app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml
-          git config user.name irvan-putra
-          git config user.email irvan.putra@gmail.com
-          git add coverage-history.json
-          if git diff --cached --quiet; then echo "this run is already recorded"; exit 0; fi
-          git commit -q -m "chore: record this run's coverage"
-          if git push -q; then echo pushed; exit 0; fi
-          # Two runs of the same commit can race for this one file; take the remote record,
-          # re-apply this run's point (the appender is idempotent on the run id), push again.
-          git fetch -q origin main
-          git checkout -q origin/main -- coverage-history.json
-          python3 tools/coverage_point.py --jacoco android/app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml
-          git add coverage-history.json
-          git commit -q -m "chore: record this run's coverage" || true
-          git push
+          # The Code checks job records into the same file on the same push, so a plain push here
+          # loses to it and the retry has to move onto the remote's head. ci/record-coverage.sh
+          # does that, and fails this step when the point never lands.
+          sh ci/record-coverage.sh python3 tools/coverage_point.py --jacoco android/app/build/reports/jacoco/jacocoTestReport/jacocoTestReport.xml

@@ -29,6 +29,8 @@ Ideas, not built yet.
 
 - [#6 tuju: one stylesheet for the rules the pages share](https://github.com/irvan-putra/tuju/issues/6)
 
+- [#8 coverage: measure the meter and review pages in a real browser](https://github.com/irvan-putra/tuju/issues/8)
+
 ## Checks
 
 `sh tools/check.sh` runs everything the repository checks, in one place, so the local command and

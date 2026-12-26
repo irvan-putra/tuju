@@ -589,9 +589,9 @@
     },
     {
       "route": "4D",
-      "trip": null,
-      "direction": "Patra Kuningan (westbound pattern)",
-      "source": "NOT from the GTFS snapshot (feed unreachable 18 Nov 2026): stop order and stop IDs from jaGOdetabek https://jagodetabek.id/lin/TJ4D and halte.id https://halte.id/rute/4d-pulo-gadung-kuningan/, matching Wikipedia Transjakarta Corridor 4. Re-pull from official GTFS when reachable.",
+      "trip": "4D-L08",
+      "direction": "Kuningan",
+      "source": "TransJakarta operator GTFS trip 4D-L08 (Pulo Gadung - Kuningan), re-downloaded 26 Dec 2026 and byte-identical to the 20 Nov 2026 file. Replaces the 18 Nov 2026 jaGOdetabek / halte.id order, which ended at Rasuna Said and used corridor 6 northbound stop IDs for its last four stops; this leg runs to the route's own Kuningan-area turnaround at Patra Kuningan.",
       "stops": [
         {
           "id": "B08048P",
@@ -644,24 +644,34 @@
           "sequence": 9
         },
         {
-          "id": "G00301",
+          "id": "G00298",
           "name": "Setiabudi Integritas",
           "sequence": 10
         },
         {
-          "id": "G00295",
+          "id": "G00296",
           "name": "Kuningan Madya",
           "sequence": 11
         },
         {
-          "id": "G00291",
+          "id": "G00292",
           "name": "Karet Kuningan",
           "sequence": 12
         },
         {
-          "id": "G00289",
+          "id": "G00286",
           "name": "Rasuna Said",
           "sequence": 13
+        },
+        {
+          "id": "G00282",
+          "name": "Kuningan",
+          "sequence": 14
+        },
+        {
+          "id": "G00280",
+          "name": "Patra Kuningan",
+          "sequence": 15
         }
       ]
     },

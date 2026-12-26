@@ -195,12 +195,11 @@ class StopMapTest(unittest.TestCase):
                 self.assertEqual(len(s["sched"]), n)
                 self.assertEqual(s["sched"][0], 0)
                 self.assertEqual(s["sched"], sorted(s["sched"]))
-        # Outbound legs with a referenced GTFS trip carry a schedule; returns and 4D do not.
+        # Outbound legs with a referenced GTFS trip carry a schedule; returns do not.
+        # The 4D carries one since its stop list came from the operator feed (26 Dec 2026).
         bylabel = {s["label"]: s for s in segs}
         self.assertIsNotNone(bylabel["4 toward Galunggung via Saharjo"]["sched"])
-        self.assertIsNone(
-            bylabel["4D toward Patra Kuningan (westbound pattern)"]["sched"]
-        )
+        self.assertIsNotNone(bylabel["4D toward Kuningan"]["sched"])
         self.assertTrue(
             all(s["sched"] is None for s in segs if " return: " in s["label"])
         )
@@ -300,8 +299,6 @@ class StopMapTest(unittest.TestCase):
             "Pasar Rumput",
             "Halimun",
             "Galunggung",
-            "Kuningan",
-            "Patra Kuningan",
             "Underpass Kuningan",
             "Mampang Prapatan",
             "Duren Tiga",
@@ -315,6 +312,10 @@ class StopMapTest(unittest.TestCase):
             "Trikora",
         ]:
             self.assertEqual(texts.count(name), 1, name)
+        # The 4D reaches the Kuningan stop pair too, so each of those is drawn once per
+        # column that serves it - corridor 6 and the 4D - and never twice on one column.
+        for name in ["Kuningan", "Patra Kuningan"]:
+            self.assertEqual(texts.count(name), 2, name)
         # 9/10 Central Park is a twin pair: one outbound and one GTFS return label per shared top station.
         for name in ["Utan Kayu Rawamangun"]:
             self.assertEqual(texts.count(name), 2, name)
@@ -430,7 +431,7 @@ class StopMapTest(unittest.TestCase):
         self.assertIn("board 6 / 6A ↑ toward Galunggung", svg)
         self.assertIn("Ragunan (destination pin)", svg)
         self.assertIn("7E boards curbside · fresh fare (firsthand)", svg)
-        self.assertIn("chosen return: change 6 → 4D here (19 Nov)", svg)
+        self.assertIn("chosen return: 6 → 4D here (19 Nov)", svg)
         self.assertIn("teal rings: 4D return stops (Maps, 19 Nov)", svg)
         self.assertEqual(svg.count("Simpang Ragunan Ar-Raudhah</text>"), 1)
         self.assertNotIn("walk via Simpang Ragunan", svg)

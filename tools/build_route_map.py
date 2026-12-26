@@ -266,7 +266,7 @@ add(
     '<title id="all-stops-title">Outbound routes, Arkadia homebound options and the Cikini return, with intermediate stops</title>'
 )
 add(
-    '<desc id="all-stops-desc">One connected schematic, not to scale. Read each corridor leg downward in its listed direction; the 7E return leg is drawn upward on the left after a direction switch, ending its selected leg at Department of Agriculture, which is the same station as Simpang Ragunan Ar-Raudhah (rider, 19 Nov 2026). Corridor 6 links this station with Ragunan - the destination pin - in both directions, and the ride home boards corridor 6 / 6A there toward Galunggung - the direction, not the transfer - changing at Patra Kuningan to 4D for Simpang Pramuka 1; teal rings mark the 4D return stops. Gate access and fare continuity between 7E and corridor 6 are unverified. The 7A route boards at Phe Tower Kebagusan, shares the 7E stops Plaza Oleos, Kebagusan Raya, Kementan and Kementan 2, then leaves the 7E column and ends at Masjid Ar-Raudhah, the same station where the outbound 7E leg begins (rider correction, 19 Nov 2026), about 140 m on foot from Department of Agriculture via Akses A. Arrowheads mark travel direction. Hollow circles are stops; larger rings are boarding, transfer or alighting points. The corridor 4 leg uses Galunggung via Saharjo; 5M uses the via Cikini pattern. Other patterns may skip stops. The road by the venue is drawn between the two 7E directions: the pedestrian bridge between the Mujair and Phe Tower stops crosses it, the venue sits beside Phe Tower Kebagusan, and Jln. Gabus Raya (far side) and Baung (venue side) are both farther along toward Kampung Rambutan, and the Flyover Raya Bogor direction switch stays inside the paid area with no new fare (all firsthand 18 Nov 2026). Cozwin Coffe &amp; Ice Cream (Jatinegara) is on the outbound corridor 10 column: ride 10 toward PGC from Kayu Putih Rawasari for 4 stops (about 15 minutes scheduled) and get off at Flyover Jatinegara, about 440 m from the venue pin in a straight line (venue position from a listing, unverified). Kopi Se-Indonesia Signature Menteng (Jl. Teuku Cik Ditiro No. 51, the Menteng meetup venue) sits on the corridor 4C spine: ride 4C toward Bundaran Senayan from Pramuka BPKP 2 for 11 stops (about 23 minutes scheduled) and get off at Gedung Wanita, about 210 m away on foot; the ride home boards the 4C toward JIEP at Surabaya, about 450 m away, for Pramuka BPKP 1 (official GTFS trips 4C-R09 and 4C-R10, checked 10 Dec 2026). The 5M branch passes closer - off at Teuku Cik Ditiro, about 30 m from the door - but that needs a change from the 4C at Masjid Jami Matraman, and fare continuity at that change is unverified. Senayan Park (Pulau Satu, Jl. Gerbang Pemuda No. 3, Gelora), the Sunday 20 December ceremony, sits on the same 4C spine at its far end: ride 4C toward Bundaran Senayan from Pramuka BPKP 2 for 21 stops (about 52 minutes scheduled), get off at Gelora Bung Karno 1 and walk about 1.8 km / 24 minutes through the GBK ring road; the ride home walks about 1.7 km to Gelora Bung Karno 2 on the northbound side, then 4C toward JIEP to Pramuka BPKP 1 (23 stops, about 53 minutes). One seat and one fare each way; operator GTFS checked 16 Dec 2026, walking distances from OSM foot routing and not walked on the ground. The closest stop of all is Taman Ria, about 180 m from the venue, but only the 1B, 1F and 8N feeders serve it - a second fare, and 1F reaches it only on its eastbound half. The Gerbang Pemuda stop on corridor 9 is about 1.3 km on foot and needs a change at Cawang Sentral, roughly 20 minutes longer than the 4C. BINUS International JWC Campus (Jl. Hang Lekir I No. 6, Senayan) for the AI for Indonesia Hackathon on Saturday 30 January 2027, 09:00-20:30, is the far end of the same 4C spine: ride 4C toward Bundaran Senayan from Pramuka BPKP 2 for 23 stops (about 54 minutes scheduled), get off at Bundaran Senayan 1 and walk about 750 m / 10 minutes; the ride home walks about 520 m / 7 minutes to Bundaran Senayan 2 on the northbound side, then 4C toward JIEP to Pramuka BPKP 1 (25 stops, about 58 minutes). One seat and one fare each way; operator GTFS re-downloaded 19 Dec 2026 and byte-identical to the 20 Nov file, walking distances from OSM foot routing and not walked on the ground. The closest stop of all is Kampus Senayan, about 35 m from the campus, but only the 8N feeder serves it - a second fare, and it does not connect from Pramuka. The 7F homebound shares the Kayu Putih Rawasari, Pemuda Pramuka and Utan Kayu Rawamangun station areas with the outbound 10 column, then branches left toward Flyover Raya Bogor. At the 4D Rasuna Said terminus, the venue access block carries the official IDSW access guideline (idsw.dev, checked 21 Nov 2026): LRT Rasuna Said is the other official nearest stop, about 2 minutes, sharing the same pedestrian-bridge walk; the final walk runs toward Plaza Festival for about 150 m into the Gedung PPHUI complex; and the Sunday 22 November Car Free Day window 05:30-09:00 WIB bars car and motorbike gate drop-off while the LRT and corridor 6/6A keep running and drivers park at Plaza Festival. Bakoel Koffie (Cikini) is on the 5M leg: get off at Farmasi RP Soeroso, about 100 m away. The ride home boards the 5M at Kantor Pos Cikini (about 90 m from the venue) toward Kampung Melayu and changes at Megaria to 4C for Pramuka BPKP 1; it runs back up the right-hand column with its intermediate stops and rejoins the start area over the top (official GTFS trips 5M-R02 and 4C-R10, checked 22 Nov 2026; curbside feeders, so allow a fresh tap at each boarding).</desc>'
+    '<desc id="all-stops-desc">One connected schematic, not to scale. Read each corridor leg downward in its listed direction; the 7E return leg is drawn upward on the left after a direction switch, ending its selected leg at Department of Agriculture, which is the same station as Simpang Ragunan Ar-Raudhah (rider, 19 Nov 2026). Corridor 6 links this station with Ragunan - the destination pin - in both directions, and the ride home boards corridor 6 / 6A there toward Galunggung - the direction, not the transfer - changing at Patra Kuningan to 4D for Simpang Pramuka 1; teal rings mark the 4D return stops. Gate access and fare continuity between 7E and corridor 6 are unverified. The 7A route boards at Phe Tower Kebagusan, shares the 7E stops Plaza Oleos, Kebagusan Raya, Kementan and Kementan 2, then leaves the 7E column and ends at Masjid Ar-Raudhah, the same station where the outbound 7E leg begins (rider correction, 19 Nov 2026), about 140 m on foot from Department of Agriculture via Akses A. Arrowheads mark travel direction. Hollow circles are stops; larger rings are boarding, transfer or alighting points. The corridor 4 leg uses Galunggung via Saharjo; 5M uses the via Cikini pattern. Other patterns may skip stops. The road by the venue is drawn between the two 7E directions: the pedestrian bridge between the Mujair and Phe Tower stops crosses it, the venue sits beside Phe Tower Kebagusan, and Jln. Gabus Raya (far side) and Baung (venue side) are both farther along toward Kampung Rambutan, and the Flyover Raya Bogor direction switch stays inside the paid area with no new fare (all firsthand 18 Nov 2026). Cozwin Coffe &amp; Ice Cream (Jatinegara) is on the outbound corridor 10 column: ride 10 toward PGC from Kayu Putih Rawasari for 4 stops (about 15 minutes scheduled) and get off at Flyover Jatinegara, about 440 m from the venue pin in a straight line (venue position from a listing, unverified). Kopi Se-Indonesia Signature Menteng (Jl. Teuku Cik Ditiro No. 51, the Menteng meetup venue) sits on the corridor 4C spine: ride 4C toward Bundaran Senayan from Pramuka BPKP 2 for 11 stops (about 23 minutes scheduled) and get off at Gedung Wanita, about 210 m away on foot; the ride home boards the 4C toward JIEP at Surabaya, about 450 m away, for Pramuka BPKP 1 (official GTFS trips 4C-R09 and 4C-R10, checked 10 Dec 2026). The 5M branch passes closer - off at Teuku Cik Ditiro, about 30 m from the door - but that needs a change from the 4C at Masjid Jami Matraman, and fare continuity at that change is unverified. Senayan Park (Pulau Satu, Jl. Gerbang Pemuda No. 3, Gelora), the Sunday 20 December ceremony, sits on the same 4C spine at its far end: ride 4C toward Bundaran Senayan from Pramuka BPKP 2 for 21 stops (about 52 minutes scheduled), get off at Gelora Bung Karno 1 and walk about 1.8 km / 24 minutes through the GBK ring road; the ride home walks about 1.7 km to Gelora Bung Karno 2 on the northbound side, then 4C toward JIEP to Pramuka BPKP 1 (23 stops, about 53 minutes). One seat and one fare each way; operator GTFS checked 16 Dec 2026, walking distances from OSM foot routing and not walked on the ground. The closest stop of all is Taman Ria, about 180 m from the venue, but only the 1B, 1F and 8N feeders serve it - a second fare, and 1F reaches it only on its eastbound half. The Gerbang Pemuda stop on corridor 9 is about 1.3 km on foot and needs a change at Cawang Sentral, roughly 20 minutes longer than the 4C. BINUS International JWC Campus (Jl. Hang Lekir I No. 6, Senayan) for the AI for Indonesia Hackathon on Saturday 30 January 2027, 09:00-20:30, is the far end of the same 4C spine: ride 4C toward Bundaran Senayan from Pramuka BPKP 2 for 23 stops (about 54 minutes scheduled), get off at Bundaran Senayan 1 and walk about 750 m / 10 minutes; the ride home walks about 520 m / 7 minutes to Bundaran Senayan 2 on the northbound side, then 4C toward JIEP to Pramuka BPKP 1 (25 stops, about 58 minutes). One seat and one fare each way; operator GTFS re-downloaded 19 Dec 2026 and byte-identical to the 20 Nov file, walking distances from OSM foot routing and not walked on the ground. The closest stop of all is Kampus Senayan, about 35 m from the campus, but only the 8N feeder serves it - a second fare, and it does not connect from Pramuka. The 7F homebound shares the Kayu Putih Rawasari, Pemuda Pramuka and Utan Kayu Rawamangun station areas with the outbound 10 column, then branches left toward Flyover Raya Bogor. At the Rasuna Said stop on the 4D, the Plaza Festival block carries the official IDSW access guideline (idsw.dev, checked 21 Nov 2026): LRT Rasuna Said is the other official nearest stop, about 2 minutes, sharing the same pedestrian-bridge walk; the final walk runs toward Plaza Festival for about 150 m into the Gedung PPHUI complex; and the Sunday 22 November Car Free Day window 05:30-09:00 WIB bars car and motorbike gate drop-off while the LRT and corridor 6/6A keep running and drivers park at Plaza Festival. Bakoel Koffie (Cikini) is on the 5M leg: get off at Farmasi RP Soeroso, about 100 m away. The ride home boards the 5M at Kantor Pos Cikini (about 90 m from the venue) toward Kampung Melayu and changes at Megaria to 4C for Pramuka BPKP 1; it runs back up the right-hand column with its intermediate stops and rejoins the start area over the top (official GTFS trips 5M-R02 and 4C-R10, checked 22 Nov 2026; curbside feeders, so allow a fresh tap at each boarding).</desc>'
 )
 DY = 1500  # band above the network for the Mall Kelapa Gading feeders (26 Nov, merged into the main map)
 add(f'<g transform="translate(0 {DY})">')
@@ -398,7 +398,7 @@ add("</g>")
 text(585, 270, "4 + 4D", 22, COL["4"], anchor="end", weight="600")
 y4 = chain("4", 630, 240, 62, transfers=["B08048P", "G00216", "G00202"])
 text(655, 273, "temporary stop · 4 toward Galunggung via Saharjo", 14)
-text(655, 288, "4D toward Patra Kuningan", 14)
+text(655, 288, "4D toward Kuningan", 14)
 # Matraman branches into curbside 5M. The ring is not a paid-area transfer.
 mat = 240 + next(i for i, s in enumerate(S["4"]["stops"]) if s["id"] == "G00216") * 62
 add(
@@ -819,7 +819,7 @@ add(
     f'<path d="M 1742 {jy - 30} L 1742 {ay - 30} L {ax} {ay - 30} L {ax} {ay}" fill="none" stroke="currentColor" opacity=".55" stroke-width="3" stroke-dasharray="5 7"/>'
 )
 # 4D shares the first ten stops with corridor 4 (same stop IDs in data/route-stops.json), so it branches off the drawn 4 column at Halimun.
-# Stop order for 4D is NOT from the GTFS snapshot (see data/route-stops.json).
+# Stop order for 4D is the operator GTFS trip 4D-L08 (Pulo Gadung - Kuningan), checked 26 Dec 2026.
 s4 = [x["id"] for x in S["4"]["stops"]]
 s4d = S["4D"]["stops"]
 nshared = 0
@@ -840,46 +840,33 @@ line(bx, by, bx, y4d, COL["4D"])
 for i, st in enumerate(tail):
     node(bx, by + i * 58, st["name"], COL["4D"], i == len(tail) - 1)
 text(bx - 25, by + 30, "4D", 22, COL["4D"], anchor="end", weight="600")
-mv_open("plaza-festival", "Plaza Festival / Usmar Ismail Hall notes")
-line(bx, y4d + 12, bx, y4d + 100, "#888", True)
-text(bx + 25, y4d + 62, "Exit Akses E, walk ~2 min", 17)
-text(bx + 25, y4d + 95, "Plaza Festival /", 22, "#2e9e50", weight="600")
-text(bx + 25, y4d + 121, "Usmar Ismail Hall", 22, "#2e9e50", weight="600")
-text(bx + 25, y4d + 145, "stop order: jaGOdetabek /", 14)
-text(bx + 25, y4d + 163, "halte.id, not GTFS", 14)
-# Official IDSW venue access (idsw.dev/access-guideline, checked 21 Nov 2026).
-# The LRT station is the other official nearest stop and shares the same JPO
-# walk; the filled square + dashed link is a walk connection, NOT a TJ transfer.
-# Car Free Day bars car/motorbike gate drop-off Sunday morning; LRT + 6/6A run.
+# Plaza Festival / Usmar Ismail Hall hangs off the Rasuna Said row, the stop it is
+# walked from, rather than off the 4D terminus, and names that stop so it is not
+# read as part of the terminus.
+# The IDSW access guideline (idsw.dev, checked 21 Nov 2026) is compacted into the same
+# facts: LRT Rasuna Said shares the JPO walk, the final walk is ~150 m into the Gedung
+# PPHUI complex, and the Sunday 22 Nov Car Free Day window barred car/motorbike gate
+# drop-off while the LRT and corridor 6/6A kept running.
 lrtc = "#b03a2e"
-line(bx, y4d + 112, bx, y4d + 184, "#888", True)
-add(
-    f'<rect x="{bx - 11}" y="{y4d + 186}" width="22" height="22" rx="5" fill="{lrtc}"/>'
-)
-text(bx + 25, y4d + 204, "LRT Rasuna Said", 16, lrtc, weight="600")
-text(bx + 25, y4d + 226, "~2 min · same JPO walk (official)", 13, lrtc)
+ypl = y4d + 30
+mv_open("plaza-festival", "Plaza Festival / Usmar Ismail Hall notes")
+text(bx + 25, ypl, "Rasuna Said stop: exit Akses E", 15, weight="600")
+text(bx + 25, ypl + 34, "Plaza Festival /", 22, "#2e9e50", weight="600")
+text(bx + 25, ypl + 60, "Usmar Ismail Hall", 22, "#2e9e50", weight="600")
+text(bx + 25, ypl + 86, "LRT Rasuna Said · ~2 min", 14, lrtc, weight="600")
+text(bx + 25, ypl + 104, "same JPO walk (official)", 13, lrtc)
+text(bx + 25, ypl + 130, "Final walk (official): JPO ~150 m", 14, weight="600")
+text(bx + 25, ypl + 148, "into the Gedung PPHUI complex", 14)
 for k, t in enumerate(
     [
-        "Final walk (official):",
-        "JPO toward Plaza Festival",
-        "~150 m, enter Gedung",
-        "PPHUI complex",
-    ]
-):
-    text(bx + 25, y4d + 256 + k * 20, t, 14, weight="600" if k == 0 else "normal")
-for k, t in enumerate(
-    [
-        "CFD Sun 22 Nov",
-        "05:30-09:00: no car /",
-        "motorbike drop-off at",
-        "the gate; LRT + 6/6A",
-        "keep running; park at",
+        "CFD Sun 05:30-09:00: no car or",
+        "motorbike drop-off at the gate;",
+        "LRT + 6/6A keep running; park at",
         "Plaza Festival",
     ]
 ):
-    text(bx + 25, y4d + 362 + k * 22, t, 14, weight="600")
-text(bx + 25, y4d + 518, "official: idsw.dev guide,", 13)
-text(bx + 25, y4d + 538, "checked 21 Nov 2026", 13)
+    text(bx + 25, ypl + 174 + k * 18, t, 13, weight="600")
+text(bx + 25, ypl + 252, "official: idsw.dev, checked 21 Nov 2026", 13)
 mv_close()
 # Shared outbound/return station spine. Return-only stop sequences are local branches,
 # not an independently duplicated vertical. Common names denote the station area,
@@ -958,7 +945,7 @@ tri(666, 850, COL["4D"])
 text(
     585, 1090, "4D ↑ return to Halimun · no stops between", 14, COL["4D"], anchor="end"
 )
-text(655, 1378, "chosen return: change 6 → 4D here (19 Nov)", 14, COL["4D"])
+text(655, 1378, "chosen return: 6 → 4D here (19 Nov)", 14, COL["4D"])
 text(
     337, 560, "teal rings: 4D return stops (Maps, 19 Nov)", 13, COL["4D"], anchor="end"
 )

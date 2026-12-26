@@ -4,8 +4,8 @@ plugins {
     jacoco
 }
 
-val appVersionName = "0.2.43"
-val appVersionCode = 54
+val appVersionName = "0.2.44"
+val appVersionCode = 55
 
 base {
     archivesName.set("tuju-v$appVersionName")

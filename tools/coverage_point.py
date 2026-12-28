@@ -26,6 +26,7 @@ import datetime
 import json
 import os
 import re
+import subprocess
 import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -128,6 +129,29 @@ def append(doc, point):
     return True
 
 
+PRETTIER = "prettier@3.10.2"
+
+
+def through_prettier(path):
+    """Format the history the way the repository's own format check wants it.
+
+    The record step wrote this file with json.dump, and Prettier puts short
+    objects and arrays on one line where json.dump never does, so the next
+    Code checks run failed its format group on a file the record step itself
+    had produced. If Prettier cannot be reached the plain form stays: a point
+    recorded in the wrong shape beats a point thrown away.
+    """
+    try:
+        subprocess.run(
+            ["npx", "--yes", PRETTIER, "--write", path],
+            check=True,
+            capture_output=True,
+            timeout=180,
+        )
+    except (OSError, subprocess.SubprocessError) as exc:
+        print(f"record: prettier unavailable ({exc}); keeping the plain form", file=sys.stderr)
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(
         description="record this run's coverage in this repository"
@@ -180,6 +204,7 @@ def main(argv=None):
     with open(args.history, "w", encoding="utf-8") as f:
         json.dump(doc, f, indent=1)
         f.write("\n")
+        through_prettier(args.history)
     state = "recorded" if added else "already recorded"
     print(f"coverage_point: {state} run {run_id} ({counts.get('lines')} lines)")
     return 0

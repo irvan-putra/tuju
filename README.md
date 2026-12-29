@@ -27,6 +27,10 @@ Ideas, not built yet.
 
 - **Journey pill (idea).** While the journey meter runs on Android 16, show a Live Update (promoted ongoing notification): elapsed time against the stop-to-stop estimate as the status-bar chip, with an Arrived/Stop action. The pill lives only for a real, user-started journey (meter on) and ends when the journey does; below Android 16 it degrades to a normal ongoing notification. GPS stays opt-in and screen-on-only as it is today. Background: [Continue Reading pill](https://vanipy.com/kaji/continue-reading-pill/). Nothing built. Tracked as issue #3.
 
+- **Closure (idea).** Pick a halte or a corridor and see which of the map's legs break, the halves they break into, and where a change still joins them. The graph is already in `data/route-stops.json`: 21 segments over 229 stops, 39 of them shared between segments. Offline, like the rest of the map. Background: [Skyline Map](https://vanipy.com/kaji/skyline-map/). Nothing built. Tracked as issue #11.
+
+- **Travel range (idea).** Pick a boarding stop and a budget and see the stops reachable in 15, 30 or 45 minutes, from the schedule the meter already uses. One leg at a time, because the feed carries no wait at a change and no walking leg. Background: [Skyline Map](https://vanipy.com/kaji/skyline-map/). Nothing built. Tracked as issue #12.
+
 - [#6 tuju: one stylesheet for the rules the pages share](https://github.com/irvan-putra/tuju/issues/6)
 
 - [#8 coverage: measure the meter and review pages in a real browser](https://github.com/irvan-putra/tuju/issues/8)

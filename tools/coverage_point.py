@@ -149,7 +149,10 @@ def through_prettier(path):
             timeout=180,
         )
     except (OSError, subprocess.SubprocessError) as exc:
-        print(f"record: prettier unavailable ({exc}); keeping the plain form", file=sys.stderr)
+        print(
+            f"record: prettier unavailable ({exc}); keeping the plain form",
+            file=sys.stderr,
+        )
 
 
 def main(argv=None):

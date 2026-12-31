@@ -28,6 +28,12 @@ JACOCO = """<?xml version="1.0" encoding="UTF-8"?>
 </report>
 """
 
+# A second measurement: two jobs of the same push measure different suites, so the losing run's
+# point is a different measurement. Since the keying change a point is refused by what it measured,
+# so two runs with identical figures would record one point and the second would have nothing to
+# push - which is correct, but it is not what this test is about.
+JACOCO_SECOND = JACOCO.replace('missed="1" covered="7"', 'missed="0" covered="8"')
+
 IDENTITY = {
     "GIT_AUTHOR_NAME": "irvan-putra",
     "GIT_AUTHOR_EMAIL": "irvan.putra@gmail.com",
@@ -69,10 +75,10 @@ def seed_remote(tmp_path):
     return origin, first, second
 
 
-def record(clone, run_id, attempts=None):
+def record(clone, run_id, attempts=None, jacoco=JACOCO):
     """Run the step the way a workflow does: record this run's point, then push it."""
     xml = clone / "jacoco.xml"
-    xml.write_text(JACOCO, encoding="utf-8")
+    xml.write_text(jacoco, encoding="utf-8")
     env = {**os.environ, "GIT_TERMINAL_PROMPT": "0"}
     if attempts is not None:
         env["COVERAGE_ATTEMPTS"] = str(attempts)
@@ -115,7 +121,7 @@ def test_a_run_that_loses_the_push_still_lands_its_point(tmp_path):
     assert "attempt 1" in won.stdout
 
     # The second job's push is rejected: its commit sits on the head the first one replaced.
-    lost = record(second, 1002)
+    lost = record(second, 1002, jacoco=JACOCO_SECOND)
     assert lost.returncode == 0, lost.stderr
     assert "attempt 2" in lost.stdout
 

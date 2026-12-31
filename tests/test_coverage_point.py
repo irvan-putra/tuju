@@ -136,14 +136,17 @@ def test_load_fills_the_keys_an_older_file_may_lack(tmp_path):
 
 
 def test_append_adds_a_new_run_and_keeps_the_points_in_time_order():
+    # append() returns (added, why not) since the keying change.
     doc = {"points": [{"run_id": "2", "run_at": "2026-12-26T02:00:00Z"}]}
-    assert cpt.append(doc, {"run_id": "1", "run_at": "2026-12-26T01:00:00Z"}) is True
+    assert cpt.append(doc, {"run_id": "1", "run_at": "2026-12-26T01:00:00Z"})[0] is True
     assert [p["run_id"] for p in doc["points"]] == ["1", "2"]
 
 
 def test_append_refuses_a_run_that_is_already_recorded():
     doc = {"points": [{"run_id": "1", "run_at": "2026-12-26T01:00:00Z"}]}
-    assert cpt.append(doc, {"run_id": "1", "run_at": "2026-12-26T02:00:00Z"}) is False
+    added, why = cpt.append(doc, {"run_id": "1", "run_at": "2026-12-26T02:00:00Z"})
+    assert added is False
+    assert "already recorded" in why
     assert len(doc["points"]) == 1
 
 

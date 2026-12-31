@@ -270,3 +270,16 @@ def test_the_script_runs_as_a_script(
         runpy.run_path(str(SCRIPT), run_name="__main__")
     assert stop.value.code == 0
     assert "uploaded no point" in capsys.readouterr().out
+
+
+def test_a_missing_formatter_keeps_the_plain_form(monkeypatch, capsys):
+    """prettier is not installed on every machine, and a record that cannot be formatted is still
+    a record: the plain text goes back and the reason is printed."""
+
+    def refuse(*args, **kwargs):
+        raise OSError("npx not found")
+
+    monkeypatch.setattr(recorder.subprocess, "run", refuse)
+    got = recorder.through_prettier('{"points": []}\n')
+    assert got == '{"points": []}\n'
+    assert "prettier unavailable" in capsys.readouterr().err

@@ -329,3 +329,44 @@ def test_running_the_file_as_a_script_exits_clean(tmp_path, monkeypatch):
 
     assert exit_info.value.code == 0
     assert json.loads(history.read_text(encoding="utf-8"))["points"][0]["run_id"] == "4"
+
+
+def test_a_point_with_the_same_measurement_is_refused_whatever_its_run():
+    """The keying change: a record commit started the next run, whose new run id made a new point,
+    whose commit started another run. A point is refused by what it measured - commit, tree and
+    figures - not by its run id, so the chain cannot form."""
+    doc = {"points": []}
+    first = {
+        "run_id": "1",
+        "run_at": "2026-12-26T01:00:00Z",
+        "commit": "abc",
+        "tree": "def",
+        "statements": 75.0,
+        "branches": 50.0,
+        "functions": 100.0,
+        "lines": 87.5,
+    }
+    assert cpt.append(doc, first)[0] is True
+    added, why = cpt.append(doc, dict(first, run_id="2", run_at="2026-12-26T02:00:00Z"))
+    assert added is False
+    assert "already recorded" in why
+    assert len(doc["points"]) == 1
+
+
+def test_head_tree_is_none_when_git_cannot_be_run(monkeypatch):
+    """Outside a checkout - or with no git at all - the tree is unknown, not guessed."""
+
+    def refuse(*args, **kwargs):
+        raise OSError("git not found")
+
+    monkeypatch.setattr(cpt.subprocess, "run", refuse)
+    assert cpt.head_tree() is None
+
+
+def test_a_missing_formatter_keeps_the_plain_form(monkeypatch, capsys):
+    def refuse(*args, **kwargs):
+        raise OSError("npx not found")
+
+    monkeypatch.setattr(cpt.subprocess, "run", refuse)
+    cpt.through_prettier("coverage-history.json")
+    assert "prettier unavailable" in capsys.readouterr().err

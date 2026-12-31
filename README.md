@@ -34,6 +34,10 @@ Ideas, not built yet.
 - [#6 tuju: one stylesheet for the rules the pages share](https://github.com/irvan-putra/tuju/issues/6)
 
 - [#8 coverage: measure the meter and review pages in a real browser](https://github.com/irvan-putra/tuju/issues/8)
+- **The journey meter.** A journey pill, so the meter's current state is on screen while a journey is being planned (#3).
+- **What the map can answer.** Close a halte or a corridor and see which legs of the map break (#11); travel range, meaning what is within N minutes of a boarding stop (#12).
+- **The coverage gate.** The instruction and method counters are ungated (#9); the gate reads the unit report only, and the instrumented run is measured nowhere (#10); a failing unit test leaves no report (#16).
+- **The format check.** Ruff format wants to reformat the two coverage recorders (#13).
 
 ## Checks
 

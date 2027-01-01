@@ -38,6 +38,16 @@ jobs:
           exec_file=app/build/outputs/unit_test_code_coverage/debugUnitTest/testDebugUnitTest.exec
           test -f "$exec_file" || { echo "no coverage data at $exec_file, so the gate below would verify nothing" >&2; exit 1; }
           ./gradlew --no-daemon :app:jacocoTestCoverageVerification
+      - name: Keep the unit test report
+        # always(): a failing test is the one whose report matters, and an upload that runs
+        # only on success is missing exactly when it is needed.
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-test-results
+          path: android/app/build/test-results/testDebugUnitTest/*.xml
+          if-no-files-found: error
+          retention-days: 7
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
